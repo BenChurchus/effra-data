@@ -1,6 +1,6 @@
 [
   [
-    null,
+    "M/C/R",
     "Award",
     "Category",
     "Explanation",
@@ -13,191 +13,215 @@
     "Potential ideas"
   ],
   [
-    null,
+    "M",
     "Golden Boot",
     "Stats",
     "Most goals per game",
     "Trophy",
     null,
     "Nairn (3.15) ",
-    "Nairn",
+    "Nairn (2.29)",
     null,
     null,
     "Gaffer's Bain",
     "most drops"
   ],
   [
-    null,
+    "M",
     "Wooden Boot",
     "Stats",
     "Least goals per game",
     "Wood chip/donkey",
     null,
-    "George",
-    "George",
+    "George (0.58) ",
+    "George (0.22)",
     null,
     null,
     "Gaffer's Pet",
     "Fastest drafter"
   ],
   [
-    null,
+    "M",
     "Assist King",
     "Stats",
     "Most assists per game",
     "Medal",
     null,
-    null,
-    null,
-    null,
-    null,
-    "Clutch",
-    "Wins close games"
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "C",
     "G+A",
     "Stats",
     "Most goals and assists combined per game (only awarded if different from both assist king and golden boot)",
     "Medal",
     null,
-    null,
-    null,
-    null,
-    null,
-    "Choke",
-    "Loses close games"
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "C",
     "Cleanest Sheets",
     "Stats",
     "Most clean sheets/game",
     "Medal",
     null,
-    null,
-    null,
-    null,
-    null,
-    "100 appearances"
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "C",
     "Soiled Sheets",
     "Stats",
     "Least clean sheets/game",
     "Wooden spoon",
     null,
-    null,
-    null,
-    null,
-    null,
-    "Drawmaster general",
-    "Highest draw %"
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "M",
     "Armband Anchor",
     "Stats",
     "Highest Win Rate as captain",
-    "Special armband"
+    "Special armband",
+    null,
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "M",
     "Asleep at the Wheel",
     "Stats",
     "Lowest Win rate as captain",
-    "Special armband"
+    "Special armband",
+    null,
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "M",
     "Winners always Win",
     "Stats",
     "Highest win%",
     "Trophy",
     null,
-    "Joe (58.87)",
-    "Jan"
+    "Joe (65%)",
+    "Jan (73%)"
   ],
   [
-    null,
+    "M",
     "Better Together",
     "Stats",
     "Highest win% as a pair",
     "2x Medal",
     null,
-    "Bill + Kempy",
-    "Jez + Harry"
+    "Bill + Kempy (75%)",
+    "Jez + Harry (81%)"
   ],
   [
-    null,
+    "M",
     "Gruesome Twosome",
     "Stats",
     "Lowest win% as a pair",
     "2x wooden spoon",
     null,
     "Nairn + Kempy (28%)",
-    "Dave + Char"
+    "Dave + Char (18%)"
   ],
   [
+    "C",
+    "Drawmaster General",
+    "Stats",
+    "Highest Draw%",
+    "Medal",
     null,
+    "N/A",
+    "N/A"
+  ],
+  [
+    "M",
     "Rainbow Road",
     "Stats",
     "Longest Win Streak",
     "Medal",
     null,
-    "Joe, Crell, Gman, Char, Bill",
-    "Harry"
+    "Joe, Crell, Gman, Char, Bill (7)",
+    "Harry (11)"
   ],
   [
-    null,
+    "C",
     "Jamie Vardy Award",
     "Stats",
     "Longest scoring streak",
-    "Medal"
+    "Medal",
+    null,
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "M",
     "Skid Mark",
     "Stats",
     "Longest Losing Streak",
     "Wooden spoon",
     null,
-    "Char",
-    "Char"
+    "Char (5)",
+    "Char (12)"
   ],
   [
-    null,
+    "C",
     "Data Darling",
     "Stats",
-    "Subjective but someone who stands out as an overperformer in the data",
+    "Subjective - but someone who stands out as an overperformer in the data",
     "Medal",
     null,
-    null,
+    "N/A",
     "Bill"
   ],
   [
-    null,
+    "M",
     "Nemesis",
     "Stats",
     "2 Players with the most statistically significant win/loss rate when in opposition",
     "Medal, spoon",
     null,
-    "Bill (vs Harry)",
+    "Bill (vs Harry) (76%)",
     "Kempy (vs Dave)"
   ],
   [
+    "C",
+    "Clutch",
+    "Stats",
+    "Wins close games",
+    "Medals",
     null,
+    "N/A",
+    "N/A"
+  ],
+  [
+    "C",
+    "Choke",
+    "Stats",
+    "Loses close games",
+    "Spoon ",
+    null,
+    "N/A",
+    "N/A"
+  ],
+  [
+    "R",
     "Top Scorer",
     "Stats",
     "Most overall goals",
     "Medal",
-    null,
-    null,
-    "Jez"
+    "N/A",
+    "N/A",
+    "Jez (91)"
   ],
   [
-    null,
+    "C",
     "Got that Dawg in him",
     "Stats",
     "Scores lots in losses compared to wins",
@@ -207,7 +231,7 @@
     "N/A"
   ],
   [
-    null,
+    "C",
     "Flat Track Bully",
     "Stats",
     "Scores lots in wins compared to losses",
@@ -218,19 +242,18 @@
   ],
   [],
   [],
-  [],
   [
-    null,
+    "M",
     "Player of the year ",
     "Vote",
-    "Self-explanatory",
+    "The GOAT",
     "Trophy",
     null,
     "Joe",
     "Joe"
   ],
   [
-    null,
+    "M",
     "Joe Davies Award",
     "Vote",
     "Non-Joe player of the year",
@@ -240,7 +263,7 @@
     "Nairn"
   ],
   [
-    null,
+    "M",
     "Golden Glove",
     "Vote",
     "Top Keeper",
@@ -250,7 +273,7 @@
     "LG"
   ],
   [
-    null,
+    "M",
     "Brick Wall",
     "Vote",
     "Best defender",
@@ -260,7 +283,7 @@
     "Harry"
   ],
   [
-    null,
+    "C",
     "Baller (Creative Spark)",
     "Vote",
     "Makes things happen \u2728\ufe0f ",
@@ -270,27 +293,27 @@
     "Kempy"
   ],
   [
-    null,
+    "M",
     "Most improved",
     "Vote",
-    "Self-explanatory",
+    "Magikarp no more",
     "Medal",
     null,
     "Leo",
     "Gman"
   ],
   [
-    null,
+    "M",
     "Player's Player",
     "Vote",
-    "Excludes Joe Davies contenders. Teamwork/on-pitch vibes/underrated/\"your guy\"",
+    "Teamwork, on-pitch vibes, underrated: \"your guy\"",
     "Trophy",
     null,
     "Will Mac",
     "Will Mac"
   ],
   [
-    null,
+    "M",
     "Wooden Glove",
     "Vote",
     "Worst Keeper",
@@ -300,112 +323,107 @@
     "Nairn"
   ],
   [
-    null,
+    "M",
     "Biggest Shithouse",
     "Vote",
-    "Self-explanatory ",
-    "Medal"
+    "Master of the dark arts",
+    "Medal",
+    null,
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "M",
     "Jekyll and Hyde",
     "Vote",
-    "Most inconsistent player",
+    "High highs and Low lows",
     "Silver Spoon",
     null,
     "Crell",
     "Char"
   ],
   [
-    null,
+    "M",
     "Best dressed",
     "Vote",
-    "Self-explanatory (one the day)",
+    "Sharpest Drip (from 2026: at xmas do)",
     "Medal",
     null,
     "Char",
     "Kempy"
   ],
   [
-    null,
+    "M",
     "Post-game MVP",
     "Vote",
     "Pub GOAT",
     "Medal",
     null,
-    "Harry"
+    "Harry",
+    "N/A"
   ],
   [
-    null,
+    "C",
     "Workhorse \ud83d\udc0e ",
     "Vote",
     "Leaves it all on the pitch ",
-    "Medal"
+    "Medal",
+    null,
+    "N/A",
+    "N/A"
   ],
   [
-    null,
+    "C",
     "Fastest Pint (live)",
     "Vote",
-    "Self-explanatory. Poll for entrants ",
+    "King of Swallowing",
     "Medal",
     null,
     "Joel",
     "Joel"
   ],
   [
-    null,
+    "R",
     "Assist King",
     "Vote",
-    null,
+    "Self-explanatory ",
     "Medal",
-    null,
-    null,
+    "N/A",
+    "N/A",
     "Will Mac"
   ],
   [
-    null,
+    "R",
     "Unsung Hero",
     "Vote",
     "Self-explanatory",
     "Medal",
-    null,
-    null,
+    "N/A",
+    "N/A",
     "Ben"
   ],
   [
-    null,
+    "R",
     "Biggest Diva",
     "Vote",
     "Self-explanatory",
     "Medal",
-    null,
-    null,
+    "N/A",
+    "N/A",
     "Crell"
   ],
   [
-    null,
+    "R",
     "Ankle Breaker (tough tackler)",
     "Vote",
     "Self-explanatory",
     "Medal",
-    null,
+    "N/A",
     "Dave",
     "Jez"
   ],
-  [
-    null,
-    "Ankle Biter",
-    "Vote",
-    "Niggliest cunt",
-    "Medal"
-  ],
-  [
-    null,
-    null,
-    null,
-    null,
-    6
-  ],
+  [],
+  [],
   [],
   [],
   [],

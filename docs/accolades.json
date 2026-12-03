@@ -10,7 +10,7 @@
       "Bill",
       "Kempy"
     ],
-    "detail": ""
+    "detail": "75%"
   },
   {
     "season": 2025,
@@ -71,7 +71,7 @@
     "winners": [
       "Bill"
     ],
-    "detail": "vs Harry"
+    "detail": "vs Harry; 76%"
   },
   {
     "season": 2025,
@@ -99,7 +99,7 @@
       "Char",
       "Bill"
     ],
-    "detail": ""
+    "detail": "7"
   },
   {
     "season": 2025,
@@ -111,7 +111,7 @@
     "winners": [
       "Char"
     ],
-    "detail": ""
+    "detail": "5"
   },
   {
     "season": 2025,
@@ -123,7 +123,7 @@
     "winners": [
       "Joe"
     ],
-    "detail": "58.87"
+    "detail": "65%"
   },
   {
     "season": 2025,
@@ -135,7 +135,7 @@
     "winners": [
       "Gman"
     ],
-    "detail": ""
+    "detail": "0.58"
   },
   {
     "season": 2025,
@@ -165,7 +165,7 @@
     "season": 2025,
     "award": "Best dressed",
     "category": "Vote",
-    "explanation": "Self-explanatory (one the day)",
+    "explanation": "Sharpest Drip (from 2026: at xmas do)",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -189,7 +189,7 @@
     "season": 2025,
     "award": "Fastest Pint (live)",
     "category": "Vote",
-    "explanation": "Self-explanatory. Poll for entrants",
+    "explanation": "King of Swallowing",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -213,7 +213,7 @@
     "season": 2025,
     "award": "Jekyll and Hyde",
     "category": "Vote",
-    "explanation": "Most inconsistent player",
+    "explanation": "High highs and Low lows",
     "prize": "Silver Spoon",
     "kind": "booby",
     "winners": [
@@ -237,7 +237,7 @@
     "season": 2025,
     "award": "Most improved",
     "category": "Vote",
-    "explanation": "Self-explanatory",
+    "explanation": "Magikarp no more",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -249,7 +249,7 @@
     "season": 2025,
     "award": "Player of the year",
     "category": "Vote",
-    "explanation": "Self-explanatory",
+    "explanation": "The GOAT",
     "prize": "Trophy",
     "kind": "trophy",
     "winners": [
@@ -261,7 +261,7 @@
     "season": 2025,
     "award": "Player's Player",
     "category": "Vote",
-    "explanation": "Excludes Joe Davies contenders. Teamwork/on-pitch vibes/underrated/\"your guy\"",
+    "explanation": "Teamwork, on-pitch vibes, underrated: \"your guy\"",
     "prize": "Trophy",
     "kind": "trophy",
     "winners": [
@@ -304,13 +304,13 @@
       "Jez",
       "Harry"
     ],
-    "detail": ""
+    "detail": "81%"
   },
   {
     "season": 2024,
     "award": "Data Darling",
     "category": "Stats",
-    "explanation": "Subjective but someone who stands out as an overperformer in the data",
+    "explanation": "Subjective - but someone who stands out as an overperformer in the data",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -328,7 +328,7 @@
     "winners": [
       "Nairn"
     ],
-    "detail": ""
+    "detail": "2.29"
   },
   {
     "season": 2024,
@@ -341,7 +341,7 @@
       "Dave",
       "Char"
     ],
-    "detail": ""
+    "detail": "18%"
   },
   {
     "season": 2024,
@@ -377,7 +377,7 @@
     "winners": [
       "Harry"
     ],
-    "detail": ""
+    "detail": "11"
   },
   {
     "season": 2024,
@@ -389,7 +389,7 @@
     "winners": [
       "Char"
     ],
-    "detail": ""
+    "detail": "12"
   },
   {
     "season": 2024,
@@ -401,7 +401,7 @@
     "winners": [
       "Jez"
     ],
-    "detail": ""
+    "detail": "91"
   },
   {
     "season": 2024,
@@ -413,7 +413,7 @@
     "winners": [
       "Jan"
     ],
-    "detail": ""
+    "detail": "73%"
   },
   {
     "season": 2024,
@@ -425,7 +425,7 @@
     "winners": [
       "Gman"
     ],
-    "detail": ""
+    "detail": "0.22"
   },
   {
     "season": 2024,
@@ -443,7 +443,7 @@
     "season": 2024,
     "award": "Assist King",
     "category": "Vote",
-    "explanation": "",
+    "explanation": "Self-explanatory",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -467,7 +467,7 @@
     "season": 2024,
     "award": "Best dressed",
     "category": "Vote",
-    "explanation": "Self-explanatory (one the day)",
+    "explanation": "Sharpest Drip (from 2026: at xmas do)",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -503,7 +503,7 @@
     "season": 2024,
     "award": "Fastest Pint (live)",
     "category": "Vote",
-    "explanation": "Self-explanatory. Poll for entrants",
+    "explanation": "King of Swallowing",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -527,7 +527,7 @@
     "season": 2024,
     "award": "Jekyll and Hyde",
     "category": "Vote",
-    "explanation": "Most inconsistent player",
+    "explanation": "High highs and Low lows",
     "prize": "Silver Spoon",
     "kind": "booby",
     "winners": [
@@ -551,7 +551,7 @@
     "season": 2024,
     "award": "Most improved",
     "category": "Vote",
-    "explanation": "Self-explanatory",
+    "explanation": "Magikarp no more",
     "prize": "Medal",
     "kind": "medal",
     "winners": [
@@ -563,7 +563,7 @@
     "season": 2024,
     "award": "Player of the year",
     "category": "Vote",
-    "explanation": "Self-explanatory",
+    "explanation": "The GOAT",
     "prize": "Trophy",
     "kind": "trophy",
     "winners": [
@@ -575,7 +575,7 @@
     "season": 2024,
     "award": "Player's Player",
     "category": "Vote",
-    "explanation": "Excludes Joe Davies contenders. Teamwork/on-pitch vibes/underrated/\"your guy\"",
+    "explanation": "Teamwork, on-pitch vibes, underrated: \"your guy\"",
     "prize": "Trophy",
     "kind": "trophy",
     "winners": [

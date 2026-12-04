@@ -58,7 +58,11 @@
     "Medal",
     null,
     "N/A",
-    "N/A"
+    "N/A",
+    null,
+    null,
+    "M",
+    22
   ],
   [
     "C",
@@ -68,7 +72,11 @@
     "Medal",
     null,
     "N/A",
-    "N/A"
+    "N/A",
+    null,
+    null,
+    "C",
+    13
   ],
   [
     "C",
@@ -78,7 +86,11 @@
     "Wooden spoon",
     null,
     "N/A",
-    "N/A"
+    "N/A",
+    null,
+    null,
+    "R",
+    5
   ],
   [
     "M",
@@ -216,7 +228,7 @@
     "Stats",
     "Most overall goals",
     "Medal",
-    "N/A",
+    "R",
     "N/A",
     "Jez (91)"
   ],
@@ -388,7 +400,7 @@
     "Vote",
     "Self-explanatory ",
     "Medal",
-    "N/A",
+    "R",
     "N/A",
     "Will Mac"
   ],
@@ -398,7 +410,7 @@
     "Vote",
     "Self-explanatory",
     "Medal",
-    "N/A",
+    "R",
     "N/A",
     "Ben"
   ],
@@ -408,7 +420,7 @@
     "Vote",
     "Self-explanatory",
     "Medal",
-    "N/A",
+    "R",
     "N/A",
     "Crell"
   ],
@@ -418,7 +430,7 @@
     "Vote",
     "Self-explanatory",
     "Medal",
-    "N/A",
+    "R",
     "Dave",
     "Jez"
   ],

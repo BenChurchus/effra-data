@@ -1,5 +1,65 @@
 [
   {
+    "season": 2026,
+    "award": "Top Scorer",
+    "category": "Stats",
+    "explanation": "Most overall goals",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "R"
+    ],
+    "detail": ""
+  },
+  {
+    "season": 2026,
+    "award": "Ankle Breaker (tough tackler)",
+    "category": "Vote",
+    "explanation": "Self-explanatory",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "R"
+    ],
+    "detail": ""
+  },
+  {
+    "season": 2026,
+    "award": "Assist King",
+    "category": "Vote",
+    "explanation": "Self-explanatory",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "R"
+    ],
+    "detail": ""
+  },
+  {
+    "season": 2026,
+    "award": "Biggest Diva",
+    "category": "Vote",
+    "explanation": "Self-explanatory",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "R"
+    ],
+    "detail": ""
+  },
+  {
+    "season": 2026,
+    "award": "Unsung Hero",
+    "category": "Vote",
+    "explanation": "Self-explanatory",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "R"
+    ],
+    "detail": ""
+  },
+  {
     "season": 2025,
     "award": "Better Together",
     "category": "Stats",

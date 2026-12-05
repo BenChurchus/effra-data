@@ -157,24 +157,6 @@
     return n ? (Math.max(pr.vs.aW, pr.vs.bW) + 0.5 * pr.vs.D) / n : null;
   }
 
-  /**
-   * Two-sided p-value that a head-to-head win calc differs from 50%: each game
-   * scores 1 / ½ / 0, tested with a normal approximation using the maximum
-   * per-game variance (¼), which is conservative when there are draws.
-   */
-  function calcP(vs) {
-    const n = vs.aW + vs.bW + vs.D;
-    if (!n) return 1;
-    const z = Math.abs(vs.aW + 0.5 * vs.D - n / 2) / Math.sqrt(n / 4);
-    return Math.min(1, erfc(z / Math.SQRT2));
-  }
-  function erfc(x) { // Numerical Recipes erfc, |error| < 1.2e-7
-    const t = 1 / (1 + 0.5 * Math.abs(x));
-    const r = t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806
-      + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
-    return x >= 0 ? r : 2 - r;
-  }
-
   /** Exact two-sided binomial test p-value for k successes in n trials at p=0.5. */
   function binomialP(k, n) {
     if (n === 0) return 1;
@@ -468,22 +450,22 @@
       { detail: p => `wins ${fmt.pct(p.winPct)} vs team-mates' ${fmt.pct(p.expectedWinPct)} without them` }));
     awards[awards.length - 1].subjective = true;
 
-    for (const p of qVs) p.vsCalcP = calcP(p.vs);
-    const nem = rank(qVs, p => -Math.log10(Math.max(p.vsCalcP, 1e-12)), {
-      tiebreak: (a, b) => Math.abs(b.vs.aW - b.vs.bW) - Math.abs(a.vs.aW - a.vs.bW),
+    // most one-sided rivalry by head-to-head win calc; ties go to the longer rivalry
+    const nem = rank(qVs, p => vsCalcOf(p), {
+      tiebreak: (a, b) => (b.vs.aW + b.vs.bW + b.vs.D) - (a.vs.aW + a.vs.bW + a.vs.D),
     });
     const nemLine = (p) => {
       const [hi, lo, hiW, loW] = p.vs.aW >= p.vs.bW ? [p.a, p.b, p.vs.aW, p.vs.bW] : [p.b, p.a, p.vs.bW, p.vs.aW];
       return `${hi} ${hiW}–${loW} ${lo}${p.vs.D ? ` (${p.vs.D} D)` : ''}`;
     };
     awards.push({
-      id: 'nemesis', name: 'Nemesis', explanation: 'The two players with the most statistically significant head-to-head win calc when on opposite teams (draws count half)',
-      rule: `min ${t.minVsGames} games against each other; test of win calc against 50%`,
+      id: 'nemesis', name: 'Nemesis', explanation: 'The most one-sided rivalry: best head-to-head win calc when on opposite teams (draws count half)',
+      rule: `min ${t.minVsGames} games against each other; ties go to the longer rivalry`,
       winners: nem.winners.map(pairName),
       credited: nem.winners.map(p => (p.vs.aW >= p.vs.bW ? p.a : p.b)),
       value: nem.winners.length ? nemLine(nem.winners[0]) : '',
-      detail: nem.winners.length ? `${fmt.pct(vsCalcOf(nem.winners[0]))} win calc head-to-head · p = ${fmt.p(nem.winners[0].vsCalcP)}${nem.winners[0].vsCalcP >= 0.05 ? ' (not significant at 5%)' : ''}` : '',
-      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · p=${fmt.p(p.vsCalcP)}`),
+      detail: nem.winners.length ? `${fmt.pct(vsCalcOf(nem.winners[0]))} win calc head-to-head over ${nem.winners[0].vs.n} games` : '',
+      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · ${fmt.pct(vsCalcOf(p))}`),
     });
 
     applyAwardRules(awards, opts.voted || null);

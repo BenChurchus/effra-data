@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <script>try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="effra.css?v=5829cb0163">
-<script src="effra.js?v=7ab827c8da" defer></script>
+<script src="effra.js?v=31019865e7" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -49,6 +49,7 @@
       <h2 id="h-awards">Awards</h2>
       <span class="sub muted" id="awards-sub"></span>
     </div>
+    <div id="awards-summary"></div>
     <div class="awards" id="awards"></div>
   </section>
 
@@ -127,7 +128,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const defaults = E.defaultThresholds(matches.length);
     const t = { ...defaults, ...state.t };
     for (const k of KEYS) { $(`t-${k}`).value = t[k]; $(`t-${k}`).placeholder = defaults[k]; }
-    const res = E.computeAwards(matches, t);
+    const voted = votedFor(state.year);
+    const res = E.computeAwards(matches, { ...t, voted });
     $('awards-sub').textContent = `${state.year === 'all' ? 'All seasons' : state.year} · ${matches.length} matches · ${res.players.length} players`;
     const notes = E.dataNotes(matches);
     $('data-notice').innerHTML = notes.length ? `<details class="notice" open><summary>Data quality caveats for this selection</summary><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details>` : '';
@@ -139,15 +141,36 @@ document.addEventListener('DOMContentLoaded', () => {
     history.replaceState(null, '', `#${h}`);
   }
 
+  // Voted winners for a season, from the Awards tab (accolades.json), keyed by lower-case award name.
+  let accolades = [];
+  function votedFor(year) {
+    if (year === 'all') return null;
+    const m = new Map();
+    for (const a of accolades) if (a.season === Number(year)) m.set(a.award.toLowerCase(), a.winners);
+    return m.size ? m : null;
+  }
+
+  const STATUS_LABEL = { M: 'M · mandatory', C: 'C · conditional', Trial: 'Trial · not in the rules' };
   function renderAwards({ awards }) {
+    const presented = awards.filter(a => a.status !== 'Trial' && !a.notAwarded && a.winners.length);
+    const cut = awards.filter(a => a.status !== 'Trial' && (a.notAwarded || !a.winners.length));
+    const pending = awards.filter(a => a.pending && !a.notAwarded);
+    $('awards-summary').innerHTML = state.year === 'all' ? '' : `
+      <details class="notice" open><summary>Awards night: ${presented.length} stats awards presented, ${cut.length} cut${pending.length ? `, ${pending.length} waiting on the vote` : ''}</summary>
+        <p><b>Cut:</b> ${cut.length ? cut.map(a => `${esc(a.name)} <span class="muted">(${esc(a.note || 'no eligible winner')})</span>`).join(' · ') : 'none'}</p>
+        ${pending.length ? `<p><b>Waiting on the vote:</b> ${pending.map(a => `${esc(a.name)}: ${esc(a.pending)}`).join(' · ')}</p>` : ''}
+        <p class="muted">Voted-award checks to do by hand: Baller (not if same as Assist King${(() => { const ak = awards.find(x => x.id === 'assist-king'); return ak && ak.winners.length ? `: ${esc(ak.winners.join(', '))}` : ''; })()}) · Workhorse (not if same as Players’ Player) · Fastest Pint (enough self-nominations).</p>
+      </details>`;
     $('awards').innerHTML = awards.map(a => `
       <article class="award ${a.notAwarded ? 'na' : ''}">
-        <div class="a-name"><span>${esc(a.name)}</span>${a.subjective ? '<span class="badge">Suggestion</span>' : ''}${a.isNew ? '<span class="badge">New · trial</span>' : ''}</div>
+        <div class="a-name"><span>${esc(a.name)}</span><span class="badge">${esc(STATUS_LABEL[a.status] || a.status || '')}</span>${a.subjective ? '<span class="badge">Suggestion</span>' : ''}</div>
         <div class="a-expl">${esc(a.explanation)}</div>
         <div class="a-winner">${a.winners.length ? a.winners.map(esc).join(', ') : '<span class="muted">No eligible players</span>'}</div>
         <div class="a-value">${esc(a.value)}</div>
         ${a.detail ? `<div class="a-detail">${esc(a.detail)}</div>` : ''}
         ${a.note ? `<div class="a-note">${esc(a.note)}</div>` : ''}
+        ${a.pending && !a.notAwarded ? `<div class="a-note">⏳ ${esc(a.pending)}</div>` : ''}
+        ${a.ruleText ? `<div class="a-rule">Rule: ${esc(a.ruleText)}</div>` : ''}
         ${a.runnersUp.length > 1 ? `<details><summary>Top ${a.runnersUp.length}</summary><ol>${a.runnersUp.map(r => `<li>${esc(r.label)} <span class="muted">${esc(r.value)}</span></li>`).join('')}</ol></details>` : ''}
         <div class="a-rule">${esc(a.rule)}</div>
       </article>`).join('');
@@ -248,10 +271,12 @@ document.addEventListener('DOMContentLoaded', () => {
   $('csv-players').addEventListener('click', () => E.downloadText(`effra-players-${tag()}.csv`, E.toCsv(playerCols, playerRows)));
   $('csv-pairs').addEventListener('click', () => E.downloadText(`effra-pairs-${tag()}.csv`, E.toCsv(pairCols, pairRows)));
 
+  const accoladesLoaded = fetch('accolades.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : [])).catch(() => []);
   fetch('matches.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => {
+    .then(async data => {
       all = data;
+      accolades = await accoladesLoaded;
       const years = E.seasons(all).map(String);
       state.year = params.get('y') && (params.get('y') === 'all' || years.includes(params.get('y'))) ? params.get('y') : (years.slice(-1)[0] || 'all');
       for (const k of KEYS) { const v = parseInt(params.get(k), 10); if (v > 0) state.t[k] = v; }

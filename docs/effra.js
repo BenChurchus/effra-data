@@ -357,7 +357,7 @@
       playerAward('winners-always-win', 'Winners Always Win', 'Highest win %', p => p.winPct,
         (p, v) => `${fmt.pct(v)} win rate`, { detail: p => `${fmt.wdl(p.rec)} (W-D-L)` }),
       { ...playerAward('drawmaster-general', 'Drawmaster General', 'Highest draw %', p => p.drawPct,
-        (p, v) => `${fmt.pct(v)} of games drawn`, { detail: p => `${p.rec.D} draws in ${p.apps} games` }), isNew: true },
+        (p, v) => `${fmt.pct(v)} of games drawn`, { detail: p => `${p.rec.D} draws in ${p.apps} games` }) },
     );
 
     const pairAward = (id, name, explanation, asc) => {
@@ -423,9 +423,9 @@
     const closeDetail = p => `${fmt.wdl(p.close)} (W-D-L) in ${decided(p.close)} close games`;
     awards.push(
       { ...playerAward('clutch', 'Clutch', 'Wins close games: best win calc in games decided by 2 goals or fewer', p => p.closeCalc,
-        (p, v) => `${fmt.pct(v)} in close games`, { pool: qClose, rule: closeRule, detail: closeDetail }), isNew: true },
+        (p, v) => `${fmt.pct(v)} in close games`, { pool: qClose, rule: closeRule, detail: closeDetail }) },
       { ...playerAward('choke', 'Choke', 'Loses close games: worst win calc in games decided by 2 goals or fewer', p => p.closeCalc,
-        (p, v) => `${fmt.pct(v)} in close games`, { asc: true, pool: qClose, rule: closeRule, detail: closeDetail }), isNew: true },
+        (p, v) => `${fmt.pct(v)} in close games`, { asc: true, pool: qClose, rule: closeRule, detail: closeDetail }) },
     );
 
     const qSplit = q.filter(p => p.rec.W >= t.minSplit && p.rec.L >= t.minSplit);
@@ -433,9 +433,9 @@
     const splitDetail = p => `${fmt.pg(p.gpgW)} goals/game in wins, ${fmt.pg(p.gpgL)} in losses`;
     awards.push(
       { ...playerAward('got-that-dawg', 'Got that Dawg in him', 'Scores more in losses compared with wins', p => p.gpgL - p.gpgW,
-        (p, v) => `${v >= 0 ? '+' : '−'}${fmt.pg(Math.abs(v))} goals/game in losses`, { pool: qSplit, rule: splitRule, detail: splitDetail }), isNew: true },
+        (p, v) => `${v >= 0 ? '+' : '−'}${fmt.pg(Math.abs(v))} goals/game in losses`, { pool: qSplit, rule: splitRule, detail: splitDetail }) },
       { ...playerAward('flat-track-bully', 'Flat Track Bully', 'Scores more in wins compared with losses', p => p.gpgW - p.gpgL,
-        (p, v) => `${v >= 0 ? '+' : '−'}${fmt.pg(Math.abs(v))} goals/game in wins`, { pool: qSplit, rule: splitRule, detail: splitDetail }), isNew: true },
+        (p, v) => `${v >= 0 ? '+' : '−'}${fmt.pg(Math.abs(v))} goals/game in wins`, { pool: qSplit, rule: splitRule, detail: splitDetail }) },
     );
 
     awards.push(playerAward('data-darling', 'Data Darling',
@@ -455,12 +455,111 @@
       id: 'nemesis', name: 'Nemesis', explanation: 'The two players with the most statistically significant win/loss record when on opposite teams',
       rule: `min ${t.minVsGames} decided games against each other; exact binomial test`,
       winners: nem.winners.map(pairName),
+      credited: nem.winners.map(p => (p.vs.aW >= p.vs.bW ? p.a : p.b)),
       value: nem.winners.length ? nemLine(nem.winners[0]) : '',
       detail: nem.winners.length ? `p = ${fmt.p(nem.winners[0].vsP)}${nem.winners[0].vsP >= 0.05 ? ' (not significant at 5%)' : ''}` : '',
       runnersUp: runners(nem, pairName, p => `${nemLine(p)} · p=${fmt.p(p.vsP)}`),
     });
 
+    applyAwardRules(awards, opts.voted || null);
     return { awards, players, pairs, thresholds: t };
+  }
+
+  // ------------------------------------------------------ awards-night rules
+
+  /**
+   * The gaffer's M/C/R rules (Dec 2026 write-up).
+   * M = mandatory: always presented. R = retired (not computed here).
+   * C = conditional, either on a specific award (`dependsOn`) or on general
+   * conditions: the winner (A) hasn't won more than 1 other stats-M award and
+   * (B) hasn't won a thematically similar stats-M award (`similar`).
+   * A conditional award whose winner fails is cut, not passed down; in a tie,
+   * A and B pick between the tied winners.
+   */
+  const AWARD_RULES = {
+    'golden-boot': { status: 'M' }, 'wooden-boot': { status: 'M' }, 'assist-king': { status: 'M' },
+    'armband-anchor': { status: 'M' }, 'asleep-at-the-wheel': { status: 'M' }, 'winners-always-win': { status: 'M' },
+    'better-together': { status: 'M' }, 'gruesome-twosome': { status: 'M' }, 'skid-mark': { status: 'M' }, 'nemesis': { status: 'M' },
+    'g-plus-a': { status: 'C', dependsOn: ['Golden Boot', 'Assist King'] },
+    'cleanest-sheets': { status: 'C', dependsOn: ['Golden Glove'], voted: true },
+    'soiled-sheets': { status: 'C', dependsOn: ['Wooden Glove'], voted: true },
+    'rainbow-road': { status: 'C', dependsOn: ['Winners Always Win'] },
+    'drawmaster-general': { status: 'C', similar: [] },
+    'jamie-vardy': { status: 'C', similar: ['golden-boot'] },
+    'data-darling': { status: 'C', similar: ['winners-always-win'] },
+    'clutch': { status: 'C', similar: ['winners-always-win'] },
+    'choke': { status: 'C', similar: ['skid-mark'] },
+    'got-that-dawg': { status: 'C', similar: ['golden-boot'] },
+    'flat-track-bully': { status: 'C', similar: ['golden-boot'] },
+  };
+
+  /** Individual players credited with an award (pairs credit both). */
+  function creditedNames(a) {
+    if (a.notAwarded) return [];
+    if (a.credited) return a.credited;
+    return a.winners.flatMap(w => w.split(' & '));
+  }
+
+  function applyAwardRules(awards, voted) {
+    const byId = new Map(awards.map(a => [a.id, a]));
+    const mWins = new Map(); // player -> [M award names]
+    const mIds = new Map();  // player -> Set of M award ids
+    for (const a of awards) {
+      const rule = AWARD_RULES[a.id];
+      a.status = rule ? rule.status : 'Trial';
+      if (!rule || rule.status !== 'M') continue;
+      for (const n of creditedNames(a)) {
+        if (!mWins.has(n)) { mWins.set(n, []); mIds.set(n, new Set()); }
+        mWins.get(n).push(a.name);
+        mIds.get(n).add(a.id);
+      }
+    }
+    for (const a of awards) {
+      const rule = AWARD_RULES[a.id];
+      if (!rule || rule.status !== 'C' || !a.winners.length) continue;
+      if (rule.dependsOn) {
+        if (a.id === 'g-plus-a') { a.ruleText = 'Only awarded if different from both Golden Boot and Assist King'; continue; }
+        const names = creditedNames(a);
+        if (rule.voted) {
+          const vw = voted ? voted.get(rule.dependsOn[0].toLowerCase()) : null;
+          a.ruleText = `Not awarded if the same winner as ${rule.dependsOn[0]} (voted)`;
+          if (!vw) { a.pending = `Check against the ${rule.dependsOn[0]} vote`; continue; }
+          const clash = names.filter(n => vw.includes(n));
+          if (clash.length) { a.notAwarded = true; a.note = `Not awarded: ${clash.join(', ')} also won ${rule.dependsOn[0]}.`; }
+          continue;
+        }
+        const dep = awards.find(x => x.name === rule.dependsOn[0]);
+        a.ruleText = `Not awarded if the same winner as ${rule.dependsOn[0]}`;
+        const depNames = dep ? creditedNames(dep) : [];
+        const keep = names.filter(n => !depNames.includes(n));
+        if (!keep.length) { a.notAwarded = true; a.note = `Not awarded: ${names.join(', ')} also won ${rule.dependsOn[0]}.`; }
+        else if (keep.length < names.length) { a.winners = keep; a.note = `Tie broken: ${names.filter(n => !keep.includes(n)).join(', ')} already won ${rule.dependsOn[0]}.`; }
+        continue;
+      }
+      // general conditions A and B, checked per credited winner
+      const similar = rule.similar || [];
+      a.ruleText = `Cut if the winner has 2+ other stats-M awards (A)${similar.length ? ` or won ${similar.map(id => (byId.get(id) || {}).name || id).join(' / ')} (B)` : ''}`;
+      const fails = (n) => {
+        const why = [];
+        const won = mWins.get(n) || [];
+        if (won.length > 1) why.push(`A: already has ${won.length} stats-M awards (${won.join(', ')})`);
+        const sim = similar.filter(id => mIds.get(n) && mIds.get(n).has(id));
+        if (sim.length) why.push(`B: already won ${sim.map(id => byId.get(id).name).join(', ')}`);
+        return why;
+      };
+      const isPair = a.winners.some(w => w.includes(' & '));
+      const units = isPair ? a.winners.map(w => w.split(' & ')) : a.winners.map(w => [w]);
+      const verdicts = units.map(u => ({ u, why: u.flatMap(n => fails(n).map(r => `${n}: ${r}`)) }));
+      const ok = verdicts.filter(v => !v.why.length);
+      if (!ok.length) {
+        a.notAwarded = true;
+        a.note = `Cut. ${verdicts.map(v => v.why.join('; ')).join(' · ')}`;
+      } else if (ok.length < verdicts.length) {
+        a.winners = ok.map(v => v.u.join(' & '));
+        a.note = `Tie broken by conditions A/B: ${verdicts.filter(v => v.why.length).map(v => v.why.join('; ')).join(' · ')}`;
+      }
+    }
+    return mWins;
   }
 
   // ------------------------------------------------------------- UI helpers
@@ -628,7 +727,7 @@
     isPlayerName, byChrono, matchKey, gwLabel, seasons, filterBySeason, tracks, dataNotes, venueSplit, venueTable,
     record, addResult, decided, winRate, winCalc, sideResult, roster, ownGoals,
     buildPlayers, buildPairs, orientPair, pairingsFor, binomialP, addImpact,
-    defaultThresholds, computeAwards, fmt,
+    defaultThresholds, computeAwards, applyAwardRules, AWARD_RULES, fmt,
     escapeHtml, sortableTable, toCsv, downloadText, mountThemeToggle, applyTheme, getTheme,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

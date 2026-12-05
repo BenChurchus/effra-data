@@ -486,6 +486,12 @@ footer.site { color: var(--muted); font-size: 0.78rem; text-align: center; paddi
 }
 .credit-name { font-weight: 750; font-size: 1.05rem; }
 .credit-role { color: var(--brand); font-weight: 600; }
+.roll-year { margin: 14px 0 6px; }
+.roll { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 10px; margin: 0 0 6px; padding-left: 2.2em; }
+.roll li { padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
+.roll li::marker { color: var(--muted); font-size: 0.8rem; }
+.roll-name { font-weight: 700; margin-right: 6px; }
+.roll-meta { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
 .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .swatch {
   all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1fr; gap: 2px;

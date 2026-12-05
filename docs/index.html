@@ -17,7 +17,7 @@
 <script>/* apply saved theme before first paint (no flash) */
 try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
-<link rel="stylesheet" href="effra.css?v=5829cb0163">
+<link rel="stylesheet" href="effra.css?v=1e77d6e5fc">
 <script src="effra.js?v=31019865e7" defer></script>
 <script src="charts.js?v=ea5153b785" defer></script>
 <script src="wrapped.js?v=d4bcb3a5eb" defer></script>
@@ -103,6 +103,9 @@ try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'd
         <div class="credit"><div class="credit-name">Crell</div><div class="credit-role">Data gathering</div></div>
         <div class="credit"><div class="credit-name">Benedict Churchus</div><div class="credit-role">Data Monkey · Web Lackey · Tech Drone</div></div>
       </div>
+
+      <h3>Effra has seen the following people play <span class="sub">· in order of debut</span></h3>
+      <div id="roll-call"></div>
 
       <h3>Club colours <span class="sub">· taken from the crest · tap a swatch to copy its hex</span></h3>
       <div class="palette" id="palette">
@@ -684,6 +687,31 @@ document.addEventListener('DOMContentLoaded', () => {
       </details>` : '';
   }
 
+  // Every player in order of their first game; own goals ('OG') aren't people.
+  function renderRollCall() {
+    const debut = new Map(), apps = new Map();
+    for (const m of allMatches.slice().sort(E.byChrono)) {
+      for (const side of [1, 2]) {
+        for (const p of (m[`team${side}_players`] || [])) {
+          const n = p.player;
+          if (!n || /^(og|own goal)$/i.test(n)) continue;
+          if (!debut.has(n)) debut.set(n, m);
+          apps.set(n, (apps.get(n) || 0) + 1);
+        }
+      }
+    }
+    const byYear = new Map();
+    let i = 0;
+    for (const [n, m] of debut) {
+      if (!byYear.has(m.year)) byYear.set(m.year, []);
+      byYear.get(m.year).push({ i: ++i, n, m });
+    }
+    $('roll-call').innerHTML = Array.from(byYear, ([y, list]) => `
+      <div class="roll-year"><b>Class of ${y}</b> <span class="sub">· ${list.length} debut${list.length === 1 ? '' : 's'}</span></div>
+      <ol class="roll" start="${list[0].i}">${list.map(r =>
+        `<li><span class="roll-name">${esc(r.n)}</span><span class="roll-meta">GW${r.m.gw} · ${apps.get(r.n)} app${apps.get(r.n) === 1 ? '' : 's'}</span></li>`).join('')}</ol>`).join('');
+  }
+
   function render() {
     renderSeasons();
     renderTabs();
@@ -773,6 +801,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!location.hash) state.year = String(E.seasons(allMatches).slice(-1)[0] ?? 'all'); // default: current season
       const latest = allMatches.slice().sort(E.byChrono).slice(-1)[0];
       if (latest) $('data-stamp').textContent = `latest: ${E.gwLabel(latest)}`;
+      renderRollCall();
       fetch('meta.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(meta => {
         const t = meta && meta.data_updated ? new Date(meta.data_updated) : null;
         if (!t || isNaN(t) || !latest) return;

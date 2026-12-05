@@ -18,7 +18,7 @@
 try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <link rel="stylesheet" href="effra.css?v=37b9efc2a6">
-<script src="effra.js?v=d674435a3a" defer></script>
+<script src="effra.js?v=26b4eb56a2" defer></script>
 <script src="charts.js?v=ea5153b785" defer></script>
 <script src="wrapped.js?v=807569be4b" defer></script>
 </head>
@@ -329,21 +329,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = scope();
     const qOnly = $('table-qualified').checked;
     const min = qOnly ? s.t.minVsGames : 1;
-    $('table-qual-label').textContent = `Proper rivalries only (${s.t.minVsGames}+ games against each other)`;
-    $('board-help').textContent = 'Most one-sided rivalries first, by head-to-head win % · tap to compare.';
+    $('table-qual-label').textContent = `Proper rivalries only (${s.t.minVsGames}+ decided games against each other)`;
+    $('board-help').textContent = 'Most one-sided rivalries first, by share of the head-to-head wins (draws ignored) · tap to compare.';
     const rows = s.pairs
-      .filter(p => p.vs.aW + p.vs.bW + p.vs.D >= min)
+      .filter(p => p.vs.aW + p.vs.bW >= min)
       .map(p => {
         const aLeads = p.vs.aW >= p.vs.bW;
         const top = aLeads ? p.a : p.b, under = aLeads ? p.b : p.a;
         const rec = { n: p.vs.n, W: aLeads ? p.vs.aW : p.vs.bW, D: p.vs.D, L: aLeads ? p.vs.bW : p.vs.aW };
-        return { top, under, rec, pct: E.winRate(rec), calc: E.winCalc(rec) };
+        return { top, under, rec, pct: rec.W + rec.L ? rec.W / (rec.W + rec.L) : null, calc: E.winCalc(rec) };
       });
     E.sortableTable($('leaderboard'), [
       { key: 'who', label: 'Rivalry', sticky: true, value: r => `${r.top} ${r.under}`, html: r => `<b>${esc(r.top)}</b><span class="vs-word">over</span>${esc(r.under)}` },
       { key: 'n', label: 'Games', num: true, value: r => r.rec.n },
       { key: 'rec', label: `Record`, title: 'From the leader’s side', value: r => r.rec.W - r.rec.L, html: r => fmt.wdlHtml(r.rec) },
-      { key: 'win', label: 'Win %', num: true, value: r => r.pct, html: r => fmt.meterHtml(r.pct) },
+      { key: 'win', label: 'Share of wins', num: true, title: 'Wins ÷ (wins + losses) from the leader’s side; draws ignored', value: r => r.pct, html: r => fmt.meterHtml(r.pct) },
       { key: 'calc', label: 'Win calc', num: true, title: 'Win calc: draws count as half a win, (W + ½D) ÷ games', value: r => r.calc, html: r => fmt.pct(r.calc) },
       { key: 'margin', label: 'Margin', num: true, title: 'Wins minus losses', value: r => r.rec.W - r.rec.L, html: r => `+${r.rec.W - r.rec.L}` },
     ], rows, { sortKey: 'win', rowAttrs: r => `class="clickable" data-player="${esc(r.top)}" data-with="${esc(r.under)}" tabindex="0"` });

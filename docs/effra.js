@@ -151,9 +151,9 @@
 
   // ------------------------------------------------------------------ pairs
 
-  /** Leader's head-to-head win %: wins ÷ all games against each other. */
+  /** Leader's head-to-head share of the wins: wins ÷ (wins + losses); draws don't count. */
   function vsWinOf(pr) {
-    const n = pr.vs.aW + pr.vs.bW + pr.vs.D;
+    const n = pr.vs.aW + pr.vs.bW;
     return n ? Math.max(pr.vs.aW, pr.vs.bW) / n : null;
   }
 
@@ -320,7 +320,7 @@
     const qCS = players.filter(p => p.appsCS >= t.minApps);
     const qCap = players.filter(p => decided(p.cap) >= t.minCaps);
     const qPair = pairs.filter(p => decided(p.with) >= t.minPairGames);
-    const qVs = pairs.filter(p => p.vs.aW + p.vs.bW + p.vs.D >= t.minVsGames);
+    const qVs = pairs.filter(p => p.vs.aW + p.vs.bW >= t.minVsGames);
     const appsRule = `min ${t.minApps} apps`;
 
     const names = (list) => list.map(p => p.name);
@@ -454,21 +454,21 @@
       { detail: p => `wins ${fmt.pct(p.winPct)} vs team-mates' ${fmt.pct(p.expectedWinPct)} without them` }));
     awards[awards.length - 1].subjective = true;
 
-    // most one-sided rivalry by head-to-head win %; ties go to the longer rivalry
+    // most one-sided rivalry on wins only (draws ignored); ties go to the longer rivalry
     const nem = rank(qVs, p => vsWinOf(p), {
-      tiebreak: (a, b) => (b.vs.aW + b.vs.bW + b.vs.D) - (a.vs.aW + a.vs.bW + a.vs.D),
+      tiebreak: (a, b) => (b.vs.aW + b.vs.bW) - (a.vs.aW + a.vs.bW),
     });
     const nemLine = (p) => {
       const [hi, lo, hiW, loW] = p.vs.aW >= p.vs.bW ? [p.a, p.b, p.vs.aW, p.vs.bW] : [p.b, p.a, p.vs.bW, p.vs.aW];
       return `${hi} ${hiW}–${loW} ${lo}${p.vs.D ? ` (${p.vs.D} D)` : ''}`;
     };
     awards.push({
-      id: 'nemesis', name: 'Nemesis', explanation: 'The most one-sided rivalry: best head-to-head win % when on opposite teams',
-      rule: `min ${t.minVsGames} games against each other; ties go to the longer rivalry`,
+      id: 'nemesis', name: 'Nemesis', explanation: 'The most one-sided rivalry: biggest share of the head-to-head wins when on opposite teams (draws ignored)',
+      rule: `min ${t.minVsGames} decided games against each other; ties go to the longer rivalry`,
       winners: nem.winners.map(pairName),
       credited: nem.winners.map(p => (p.vs.aW >= p.vs.bW ? p.a : p.b)),
       value: nem.winners.length ? nemLine(nem.winners[0]) : '',
-      detail: nem.winners.length ? `${fmt.pct(vsWinOf(nem.winners[0]))} win rate head-to-head over ${nem.winners[0].vs.n} games` : '',
+      detail: nem.winners.length ? `won ${fmt.pct(vsWinOf(nem.winners[0]))} of ${nem.winners[0].vs.aW + nem.winners[0].vs.bW} decided games head-to-head` : '',
       runnersUp: runners(nem, pairName, p => `${nemLine(p)} · ${fmt.pct(vsWinOf(p))}`),
     });
 

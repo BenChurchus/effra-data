@@ -27,6 +27,9 @@ OUT = ROOT / "docs" / "accolades.json"
 
 WINNER_COL_RE = re.compile(r"^winner\s*'?(\d{2,4})$", re.IGNORECASE)
 NOT_AWARDED = {"", "n/a", "na", "none", "-", "tbc", "tbd"}
+# The gaffer's status letters (M = main, C = candidate, R = retired) sometimes
+# land in a Winner column; they mark the award, they're never a winner.
+STATUS_FLAGS = {"m", "c", "r", "retired"}
 
 
 def prize_kind(prize: str) -> str:
@@ -42,7 +45,7 @@ def prize_kind(prize: str) -> str:
 def parse_winners(cell) -> tuple[list[str], str]:
     """'Bill (vs Harry)' -> (['Bill'], 'vs Harry'); 'Bill + Kempy' -> (['Bill', 'Kempy'], '')."""
     text = " ".join(str(cell).split()) if cell is not None else ""
-    if text.lower() in NOT_AWARDED:
+    if text.lower() in NOT_AWARDED or text.lower() in STATUS_FLAGS:
         return [], ""
     notes = re.findall(r"\(([^)]*)\)", text)
     # 'Kempy (Medal) / Dave (Spoon)': the medal goes to the first-named player

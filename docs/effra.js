@@ -77,6 +77,9 @@
     return { result: last, length: n };
   }
 
+  /** A 'close game' (Clutch / Choke) finished within this many goals; draws count. */
+  const CLOSE_MARGIN = 2;
+
   /** One row per player with every derived stat. */
   function buildPlayers(matches) {
     const map = new Map();
@@ -105,11 +108,15 @@
     }
     const out = [];
     for (const p of map.values()) {
-      const rec = record(), cap = record();
+      const rec = record(), cap = record(), close = record();
       let goals = 0, assists = 0, cs = 0, goalsInATracked = 0;
+      let goalsW = 0, goalsL = 0;
       for (const g of p.games) {
         addResult(rec, g.result);
         if (g.captain) addResult(cap, g.result);
+        if (Math.abs(g.teamGoals - g.oppGoals) <= CLOSE_MARGIN) addResult(close, g.result);
+        if (g.result === 'W') goalsW += g.goals;
+        if (g.result === 'L') goalsL += g.goals;
         goals += g.goals; assists += g.assists; cs += g.cs;
         if (g.tracked.has('assists')) goalsInATracked += g.goals;
       }
@@ -127,6 +134,9 @@
         // share of tracked appearances with a clean sheet credited (a game counts once)
         csGames, csPct: per(csGames, appsCS),
         winPct: winRate(rec), capWinPct: winRate(cap), winCalc: winCalc(rec), capWinCalc: winCalc(cap),
+        drawPct: per(rec.D, decided(rec)),
+        close, closeCalc: winCalc(close),
+        gpgW: per(goalsW, rec.W), gpgL: per(goalsL, rec.L),
         streaks: {
           win: longestStreak(p.games, g => g.result === 'W'),
           loss: longestStreak(p.games, g => g.result === 'L'),
@@ -263,7 +273,7 @@
   // (gaffer's request, Nov 2026); they never change who qualifies for awards.
   // eslint-disable-next-line no-unused-vars
   function defaultThresholds(matchCount) {
-    return { minApps: 12, minCaps: 3, minPairGames: 8, minVsGames: 8, showApps: 7, showPairGames: 5 };
+    return { minApps: 12, minCaps: 3, minPairGames: 8, minVsGames: 8, minClose: 8, minSplit: 4, showApps: 7, showPairGames: 5 };
   }
 
   const fmt = {
@@ -346,6 +356,8 @@
         (p, v) => `${fmt.pct(v)} as captain`, { asc: true, pool: qCap, rule: `min ${t.minCaps} captaincies`, detail: p => `${fmt.wdl(p.cap)} (W-D-L)` }),
       playerAward('winners-always-win', 'Winners Always Win', 'Highest win %', p => p.winPct,
         (p, v) => `${fmt.pct(v)} win rate`, { detail: p => `${fmt.wdl(p.rec)} (W-D-L)` }),
+      { ...playerAward('drawmaster-general', 'Drawmaster General', 'Highest draw %', p => p.drawPct,
+        (p, v) => `${fmt.pct(v)} of games drawn`, { detail: p => `${p.rec.D} draws in ${p.apps} games` }), isNew: true },
     );
 
     const pairAward = (id, name, explanation, asc) => {
@@ -361,6 +373,35 @@
     awards.push(pairAward('better-together', 'Better Together', 'Highest win % as a pair', false),
       pairAward('gruesome-twosome', 'Gruesome Twosome', 'Lowest win % as a pair', true));
 
+    // Chemistry: a pair's win calc together minus what each manages without
+    // the other (averaged). Strips out "two good players are good together",
+    // so it surfaces genuine outliers rather than the two best individuals.
+    const byName = new Map(players.map(p => [p.name, p]));
+    const qChem = [];
+    for (const pr of qPair) {
+      const A = byName.get(pr.a), B = byName.get(pr.b);
+      if (!A || !B) continue;
+      const aw = minus(A.rec, pr.with), bw = minus(B.rec, pr.with);
+      if (decided(aw) < t.minSplit || decided(bw) < t.minSplit) continue;
+      const expected = (winCalc(aw) + winCalc(bw)) / 2;
+      qChem.push({ ...pr, expected, chem: pr.withCalc - expected });
+    }
+    const chemAward = (id, name, explanation, asc) => {
+      const r = rank(qChem, p => p.chem, { asc, tiebreak: (a, b) => decided(b.with) - decided(a.with) });
+      return {
+        id, name, explanation, isNew: true,
+        rule: `min ${t.minPairGames} games together and ${t.minSplit}+ apart each; win calc`,
+        winners: r.winners.map(pairName),
+        value: r.value == null ? '' : `${fmt.signedPct(r.value)} vs apart`,
+        detail: r.winners.length ? `${fmt.pct(r.winners[0].withCalc)} together vs ${fmt.pct(r.winners[0].expected)} apart · ${fmt.wdl(r.winners[0].with)} (W-D-L)` : '',
+        runnersUp: runners(r, pairName, (p, v) => `${fmt.signedPct(v)} · ${fmt.pct(p.withCalc)} vs ${fmt.pct(p.expected)}`),
+      };
+    };
+    awards.push(
+      chemAward('better-together-chem', 'Better Together (chemistry)', 'Pair who do best together compared with how each does apart', false),
+      chemAward('gruesome-twosome-chem', 'Gruesome Twosome (chemistry)', 'Pair who do worst together compared with how each does apart', true),
+    );
+
     const streakAward = (id, name, explanation, kind, unit) => {
       const r = rank(players, p => p.streaks[kind].length || null, { tiebreak: (a, b) => b.apps - a.apps });
       return {
@@ -375,6 +416,26 @@
       streakAward('rainbow-road', 'Rainbow Road', 'Longest win streak', 'win', 'wins in a row'),
       streakAward('jamie-vardy', 'Jamie Vardy Award', 'Longest scoring streak', 'scoring', 'games in a row scoring'),
       streakAward('skid-mark', 'Skid Mark', 'Longest losing streak', 'loss', 'losses in a row'),
+    );
+
+    const qClose = q.filter(p => decided(p.close) >= t.minClose);
+    const closeRule = `min ${t.minApps} apps and ${t.minClose} close games (finished within ${CLOSE_MARGIN} goals, draws count half)`;
+    const closeDetail = p => `${fmt.wdl(p.close)} (W-D-L) in ${decided(p.close)} close games`;
+    awards.push(
+      { ...playerAward('clutch', 'Clutch', 'Wins close games: best win calc in games decided by 2 goals or fewer', p => p.closeCalc,
+        (p, v) => `${fmt.pct(v)} in close games`, { pool: qClose, rule: closeRule, detail: closeDetail }), isNew: true },
+      { ...playerAward('choke', 'Choke', 'Loses close games: worst win calc in games decided by 2 goals or fewer', p => p.closeCalc,
+        (p, v) => `${fmt.pct(v)} in close games`, { asc: true, pool: qClose, rule: closeRule, detail: closeDetail }), isNew: true },
+    );
+
+    const qSplit = q.filter(p => p.rec.W >= t.minSplit && p.rec.L >= t.minSplit);
+    const splitRule = `min ${t.minApps} apps with ${t.minSplit}+ wins and ${t.minSplit}+ losses`;
+    const splitDetail = p => `${fmt.pg(p.gpgW)} goals/game in wins, ${fmt.pg(p.gpgL)} in losses`;
+    awards.push(
+      { ...playerAward('got-that-dawg', 'Got that Dawg in him', 'Scores more in losses compared with wins', p => p.gpgL - p.gpgW,
+        (p, v) => `${v >= 0 ? '+' : '−'}${fmt.pg(Math.abs(v))} goals/game in losses`, { pool: qSplit, rule: splitRule, detail: splitDetail }), isNew: true },
+      { ...playerAward('flat-track-bully', 'Flat Track Bully', 'Scores more in wins compared with losses', p => p.gpgW - p.gpgL,
+        (p, v) => `${v >= 0 ? '+' : '−'}${fmt.pg(Math.abs(v))} goals/game in wins`, { pool: qSplit, rule: splitRule, detail: splitDetail }), isNew: true },
     );
 
     awards.push(playerAward('data-darling', 'Data Darling',

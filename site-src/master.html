@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <script>try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="effra.css?v=5829cb0163">
-<script src="effra.js?v=e51be6ffd6" defer></script>
+<script src="effra.js?v=7ab827c8da" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -32,6 +32,8 @@
         <label class="field">Min captaincies<input type="number" id="t-minCaps" min="1" step="1"></label>
         <label class="field">Min games as pair<input type="number" id="t-minPairGames" min="1" step="1"></label>
         <label class="field">Min games opposed<input type="number" id="t-minVsGames" min="1" step="1"></label>
+        <label class="field">Min close games<input type="number" id="t-minClose" min="1" step="1"></label>
+        <label class="field">Min wins &amp; losses<input type="number" id="t-minSplit" min="1" step="1"></label>
         <button type="button" class="btn" id="reset">Reset thresholds</button>
       </div>
     </div>
@@ -110,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!window.Effra || NEEDS.some(k => typeof window.Effra[k] !== 'function')) { effraLoadFailed(); return; }
   const E = window.Effra, esc = E.escapeHtml, fmt = E.fmt;
   const $ = (id) => document.getElementById(id);
-  const KEYS = ['minApps', 'minCaps', 'minPairGames', 'minVsGames'];
+  const KEYS = ['minApps', 'minCaps', 'minPairGames', 'minVsGames', 'minClose', 'minSplit'];
   let all = [];
   const state = { year: 'all', t: {} };
   E.mountThemeToggle($('theme-toggle'));
@@ -140,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderAwards({ awards }) {
     $('awards').innerHTML = awards.map(a => `
       <article class="award ${a.notAwarded ? 'na' : ''}">
-        <div class="a-name"><span>${esc(a.name)}</span>${a.subjective ? '<span class="badge">Suggestion</span>' : ''}</div>
+        <div class="a-name"><span>${esc(a.name)}</span>${a.subjective ? '<span class="badge">Suggestion</span>' : ''}${a.isNew ? '<span class="badge">New · trial</span>' : ''}</div>
         <div class="a-expl">${esc(a.explanation)}</div>
         <div class="a-winner">${a.winners.length ? a.winners.map(esc).join(', ') : '<span class="muted">No eligible players</span>'}</div>
         <div class="a-value">${esc(a.value)}</div>

@@ -214,3 +214,14 @@ def test_meta_stamp_matches_published_data():
     digest = hashlib.sha256(json.dumps(matches, sort_keys=True).encode()).hexdigest()
     assert meta["matches_sha256"] == digest, "meta.json is stale: run build_site.py"
     assert meta["data_updated"]
+
+
+def test_award_status_letters_are_not_winners():
+    """The gaffer marks awards M/C/R (main/candidate/retired); an 'R' in a Winner column isn't a player."""
+    from accolades import parse_winners
+    for flag in ("R", "r", " M ", "C", "Retired"):
+        assert parse_winners(flag) == ([], "")
+    import json
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    winners = {w for a in json.loads((docs / "accolades.json").read_text(encoding="utf-8")) for w in a["winners"]}
+    assert not {w for w in winners if len(w) <= 1}, "single-letter 'winner' published"

@@ -105,6 +105,7 @@ try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'd
       </div>
 
       <h3>Effra has seen the following people play <span class="sub">· in order of debut</span></h3>
+      <p class="sub">Effra Rovers FC was founded in August 2023. The records start at 2024 GW1, so anyone who played in 2023 shows up from their first recorded game.</p>
       <div id="roll-call"></div>
 
       <h3>Club colours <span class="sub">· taken from the crest · tap a swatch to copy its hex</span></h3>
@@ -707,7 +708,7 @@ document.addEventListener('DOMContentLoaded', () => {
       byYear.get(m.year).push({ i: ++i, n, m });
     }
     $('roll-call').innerHTML = Array.from(byYear, ([y, list]) => `
-      <div class="roll-year"><b>Class of ${y}</b> <span class="sub">· ${list.length} debut${list.length === 1 ? '' : 's'}</span></div>
+      <div class="roll-year"><b>${y === list[0].m.year && list[0].i === 1 ? `Class of ${y} <span class="sub">(incl. the 2023 originals)</span>` : `Class of ${y}`}</b> <span class="sub">· ${list.length} debut${list.length === 1 ? '' : 's'}</span></div>
       <ol class="roll" start="${list[0].i}">${list.map(r =>
         `<li><span class="roll-name">${esc(r.n)}</span><span class="roll-meta">GW${r.m.gw} · ${apps.get(r.n)} app${apps.get(r.n) === 1 ? '' : 's'}</span></li>`).join('')}</ol>`).join('');
   }

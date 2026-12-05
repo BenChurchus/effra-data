@@ -529,3 +529,20 @@ footer.site a { color: var(--brand); font-weight: 600; }
 .sb-key { font-size: 0.72rem; margin-top: 10px; }
 .statbars.solo .sb-who { display: none; }
 .statbars.solo .sb-line { grid-template-columns: 3.2em minmax(60px, 1fr) auto; }
+
+/* gaffer room: awards running order */
+.running-order { margin: 8px 0 18px; }
+.running-order > summary { font-weight: 750; font-size: 1.05rem; cursor: pointer; margin-bottom: 8px; }
+.ro .ro-group th { background: var(--surface-2); color: var(--brand); text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 10px; }
+.ro td { vertical-align: top; }
+.ro .ro-winner { font-weight: 700; }
+.ro .ro-why { font-size: 0.82rem; color: var(--ink-2); }
+.ro tr.ro-cut td { opacity: 0.6; }
+.ro tr.ro-trial td { opacity: 0.8; font-style: italic; }
+.ro .ro-cut { color: var(--loss); font-weight: 700; }
+.ro .ro-pending { color: var(--gold); }
+.ro td.ro-why, .ro td.ro-winner { white-space: normal; }
+.ro td.ro-why { min-width: 220px; }
+.ro tr.ro-vote td { color: var(--muted); }
+.ro tr.ro-vote td b { color: var(--ink); }
+.site-header label.field { color: rgba(255, 255, 255, 0.85); }

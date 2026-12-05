@@ -9,7 +9,7 @@
 <title>Effra Master Sheet</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <script>try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-<link rel="stylesheet" href="effra.css?v=7c1949c432">
+<link rel="stylesheet" href="effra.css?v=3bb193250b">
 <script src="effra.js?v=897c8035e1" defer></script>
 </head>
 <body>
@@ -49,6 +49,7 @@
       <h2 id="h-awards">Awards</h2>
       <span class="sub muted" id="awards-sub"></span>
     </div>
+    <div id="running-order"></div>
     <div id="awards-summary"></div>
     <div class="awards" id="awards"></div>
   </section>
@@ -133,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('awards-sub').textContent = `${state.year === 'all' ? 'All seasons' : state.year} · ${matches.length} matches · ${res.players.length} players`;
     const notes = E.dataNotes(matches);
     $('data-notice').innerHTML = notes.length ? `<details class="notice" open><summary>Data quality caveats for this selection</summary><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details>` : '';
+    renderRunningOrder(res.awards);
     renderAwards(res);
     renderPlayers(res);
     renderPairs(res);
@@ -148,6 +150,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const m = new Map();
     for (const a of accolades) if (a.season === Number(year)) m.set(a.award.toLowerCase(), a.winners);
     return m.size ? m : null;
+  }
+
+  // Running order from the gaffer's M/C/R write-up (Dec 2026)
+  const ORDER = [
+    ['Stats · mandatory', ['golden-boot', 'wooden-boot', 'assist-king', 'armband-anchor', 'asleep-at-the-wheel', 'winners-always-win', 'better-together', 'gruesome-twosome', 'skid-mark', 'nemesis']],
+    ['Stats · conditional on another award', ['g-plus-a', 'cleanest-sheets', 'soiled-sheets', 'rainbow-road']],
+    ['Stats · conditional (rules A & B)', ['drawmaster-general', 'jamie-vardy', 'data-darling', 'clutch', 'choke', 'got-that-dawg', 'flat-track-bully']],
+    ['Trial · not in the rules', ['better-together-chem', 'gruesome-twosome-chem']],
+  ];
+  const VOTED = [
+    ['Voted · mandatory (Leo & Kempy)', ['Player of the year', 'Joe Davies Award', 'Golden Glove', 'Brick Wall', 'Most improved', "Player's Player", 'Wooden Glove', 'Biggest Shithouse', 'Best dressed', 'Post-game MVP']],
+    ['Voted · conditional', ['Baller (Creative Spark)', 'Workhorse', 'Fastest Pint (live)']],
+  ];
+  function renderRunningOrder(awards) {
+    if (state.year === 'all') { $('running-order').innerHTML = ''; return; }
+    const byId = new Map(awards.map(a => [a.id, a]));
+    const voted = votedFor(state.year) || new Map();
+    const norm = (x) => x.toLowerCase().replace(/[^a-z]/g, '');
+    const votedWinner = (name) => { for (const [k, v] of voted) if (norm(k) === norm(name)) return v; return null; };
+    let n = 0;
+    const row = (name, status, winner, why, state_) => `<tr class="ro-${state_}"><td class="num muted">${state_ === 'cut' ? '–' : ++n}</td><td><b>${esc(name)}</b> <span class="badge">${status}</span></td><td class="ro-winner">${winner}</td><td class="ro-why">${why}</td></tr>`;
+    let html = '';
+    for (const [title, ids] of ORDER) {
+      html += `<tr class="ro-group"><th colspan="4">${esc(title)}</th></tr>`;
+      for (const id of ids) {
+        const a = byId.get(id);
+        if (!a) continue;
+        const st = a.status === 'Trial' ? 'Trial' : a.status;
+        if (a.notAwarded) html += row(a.name, st, `<s>${esc(a.winners.join(', ') || '–')}</s>`, `<span class="ro-cut">Cut</span> ${esc((a.note || '').replace(/^Cut\. |^Not awarded: /, ''))}`, 'cut');
+        else if (!a.winners.length) html += row(a.name, st, '<span class="muted">No eligible winner</span>', '', 'cut');
+        else html += row(a.name, st, esc(a.winners.join(', ')), `${esc(a.value)}${a.pending ? ` · <span class="ro-pending">⏳ ${esc(a.pending)}</span>` : ''}${a.note ? ` · <span class="muted">${esc(a.note)}</span>` : ''}`, a.status === 'Trial' ? 'trial' : 'ok');
+      }
+    }
+    for (const [title, names] of VOTED) {
+      html += `<tr class="ro-group"><th colspan="4">${esc(title)}</th></tr>`;
+      for (const name of names) {
+        const w = votedWinner(name);
+        html += row(name.replace(/ \(live\)$/, ''), title.includes('conditional') ? 'C' : 'M', w ? esc(w.join(', ')) : '<span class="muted">Vote pending</span>', w ? 'From the Awards tab' : 'Poll opens 11 Dec', w ? 'ok' : 'vote');
+      }
+    }
+    $('running-order').innerHTML = `<details class="running-order" open><summary>Running order · provisional winners for ${esc(state.year)}</summary>
+      <div class="table-wrap"><table class="data ro"><thead><tr><th class="num">#</th><th>Award</th><th>Provisional winner</th><th>Why</th></tr></thead><tbody>${html}</tbody></table></div>
+      <p class="sub" style="font-size:0.75rem;margin-top:6px">Stats winners update with every game. Cut awards are struck through and not numbered; they get a brief mention on the night.</p></details>`;
   }
 
   const STATUS_LABEL = { M: 'M · mandatory', C: 'C · conditional', Trial: 'Trial · not in the rules' };

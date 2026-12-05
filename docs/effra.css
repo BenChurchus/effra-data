@@ -486,12 +486,17 @@ footer.site { color: var(--muted); font-size: 0.78rem; text-align: center; paddi
 }
 .credit-name { font-weight: 750; font-size: 1.05rem; }
 .credit-role { color: var(--brand); font-weight: 600; }
-.roll-year { margin: 14px 0 6px; }
-.roll { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 10px; margin: 0 0 6px; padding-left: 2.2em; }
-.roll li { padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
-.roll li::marker { color: var(--muted); font-size: 0.8rem; }
-.roll-name { font-weight: 700; margin-right: 6px; }
-.roll-meta { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+.roll-year { margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.roll-year:first-of-type { margin-top: 14px; }
+.roll { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 0 0 8px; padding: 0; }
+.roll li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.roll-no {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border); color: var(--brand); font-size: 0.8rem; font-weight: 750; font-variant-numeric: tabular-nums;
+}
+.roll-text { display: grid; gap: 2px; min-width: 0; }
+.roll-name { font-weight: 750; font-size: 1rem; overflow-wrap: anywhere; }
+.roll-meta { font-size: 0.76rem; color: var(--muted); }
 .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .swatch {
   all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1fr; gap: 2px;

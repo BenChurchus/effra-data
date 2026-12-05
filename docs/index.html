@@ -17,10 +17,10 @@
 <script>/* apply saved theme before first paint (no flash) */
 try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
-<link rel="stylesheet" href="effra.css?v=3bb193250b">
-<script src="effra.js?v=897c8035e1" defer></script>
+<link rel="stylesheet" href="effra.css?v=37b9efc2a6">
+<script src="effra.js?v=d674435a3a" defer></script>
 <script src="charts.js?v=ea5153b785" defer></script>
-<script src="wrapped.js?v=d4bcb3a5eb" defer></script>
+<script src="wrapped.js?v=807569be4b" defer></script>
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -74,6 +74,7 @@ try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'd
       <label class="field">Player
         <select id="player-select"><option value="">Choose a player…</option></select>
       </label>
+      <label class="sub pick-toggle"><input type="checkbox" id="player-regulars" checked> <span id="player-regulars-label">Regulars only</span></label>
       <label class="field" id="pair-field" hidden>Pair with
         <select id="pair-select"><option value="">Compare with another player…</option></select>
       </label>
@@ -226,8 +227,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = scope();
     const names = s.players.map(p => p.name);
     if (state.player && !names.includes(state.player)) { state.player = ''; state.pair = ''; }
+    const regOnly = $('player-regulars').checked;
+    const isReg = (p) => p.apps >= s.t.showApps;
+    const regs = s.players.filter(isReg), nonRegs = s.players.filter(p => !isReg(p));
+    $('player-regulars-label').innerHTML = `Regulars only (${s.t.showApps}+ apps · ${regs.length} of ${s.players.length}) ${E.tipHtml(E.regularsTip(s.t))}`;
+    const opt = (p) => `<option value="${esc(p.name)}" ${p.name === state.player ? 'selected' : ''}>${esc(p.name)} (${p.apps})</option>`;
+    // a deep-linked or already-picked non-regular stays selectable
+    const shownOthers = regOnly ? nonRegs.filter(p => p.name === state.player) : nonRegs;
     $('player-select').innerHTML = '<option value="">Choose a player…</option>' +
-      names.map(n => `<option value="${esc(n)}" ${n === state.player ? 'selected' : ''}>${esc(n)}</option>`).join('');
+      (shownOthers.length
+        ? `<optgroup label="Regulars (${s.t.showApps}+ apps)">${regs.map(opt).join('')}</optgroup><optgroup label="Others">${shownOthers.map(opt).join('')}</optgroup>`
+        : regs.map(opt).join(''));
     // "Pair with" only exists once an individual is up
     $('pair-field').hidden = !state.player;
     if (!state.player) { state.pair = ''; return; }
@@ -251,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state.board === 'venues') return renderVenueBoard();
     const s = scope();
     const qOnly = $('table-qualified').checked;
-    $('table-qual-label').textContent = `Regulars only (${s.t.showApps}+ apps)`;
+    $('table-qual-label').innerHTML = `Regulars only (${s.t.showApps}+ apps) ${E.tipHtml(E.regularsTip(s.t))}`;
     $('board-help').textContent = 'Click any column to re-order · tap a player to open their record.';
     const rows = s.players.filter(p => !qOnly || p.apps >= s.t.showApps);
     E.sortableTable($('leaderboard'), [
@@ -320,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const qOnly = $('table-qualified').checked;
     const min = qOnly ? s.t.minVsGames : 1;
     $('table-qual-label').textContent = `Proper rivalries only (${s.t.minVsGames}+ games against each other)`;
-    $('board-help').textContent = 'Most one-sided rivalries first, by head-to-head win calc (draws count half) · tap to compare.';
+    $('board-help').textContent = 'Most one-sided rivalries first, by head-to-head win % · tap to compare.';
     const rows = s.pairs
       .filter(p => p.vs.aW + p.vs.bW + p.vs.D >= min)
       .map(p => {
@@ -333,10 +343,10 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'who', label: 'Rivalry', sticky: true, value: r => `${r.top} ${r.under}`, html: r => `<b>${esc(r.top)}</b><span class="vs-word">over</span>${esc(r.under)}` },
       { key: 'n', label: 'Games', num: true, value: r => r.rec.n },
       { key: 'rec', label: `Record`, title: 'From the leader’s side', value: r => r.rec.W - r.rec.L, html: r => fmt.wdlHtml(r.rec) },
-      { key: 'calc', label: 'Win calc', num: true, title: 'Win calc: draws count as half a win, (W + ½D) ÷ games', value: r => r.calc, html: r => fmt.meterHtml(r.calc) },
-      { key: 'win', label: 'Win %', num: true, value: r => r.pct, html: r => fmt.pct(r.pct) },
+      { key: 'win', label: 'Win %', num: true, value: r => r.pct, html: r => fmt.meterHtml(r.pct) },
+      { key: 'calc', label: 'Win calc', num: true, title: 'Win calc: draws count as half a win, (W + ½D) ÷ games', value: r => r.calc, html: r => fmt.pct(r.calc) },
       { key: 'margin', label: 'Margin', num: true, title: 'Wins minus losses', value: r => r.rec.W - r.rec.L, html: r => `+${r.rec.W - r.rec.L}` },
-    ], rows, { sortKey: 'calc', rowAttrs: r => `class="clickable" data-player="${esc(r.top)}" data-with="${esc(r.under)}" tabindex="0"` });
+    ], rows, { sortKey: 'win', rowAttrs: r => `class="clickable" data-player="${esc(r.top)}" data-with="${esc(r.under)}" tabindex="0"` });
   }
   const resChip = (r) => `<span class="res ${r || 'none'}" aria-label="${({ W: 'Win', D: 'Draw', L: 'Loss' })[r] || 'No result'}">${r || '–'}</span>`;
   const formStrip = (games, n = 6) => `<span class="form">${games.slice(-n).map(g => resChip(g.result)).join('')}</span>`;
@@ -763,6 +773,7 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   });
   $('player-select').addEventListener('change', (e) => { state.player = e.target.value; state.pair = ''; render(); });
+  $('player-regulars').addEventListener('change', render);
   $('pair-select').addEventListener('change', (e) => { state.pair = e.target.value; render(); });
   $('gw-select').addEventListener('change', (e) => { state.gw = e.target.value; render(); });
   const step = (d) => {

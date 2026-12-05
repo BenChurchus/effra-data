@@ -151,10 +151,10 @@
 
   // ------------------------------------------------------------------ pairs
 
-  /** Leader's head-to-head win calc: (W + ½D) ÷ games, from whoever leads. */
-  function vsCalcOf(pr) {
+  /** Leader's head-to-head win %: wins ÷ all games against each other. */
+  function vsWinOf(pr) {
     const n = pr.vs.aW + pr.vs.bW + pr.vs.D;
-    return n ? (Math.max(pr.vs.aW, pr.vs.bW) + 0.5 * pr.vs.D) / n : null;
+    return n ? Math.max(pr.vs.aW, pr.vs.bW) / n : null;
   }
 
   /** Exact two-sided binomial test p-value for k successes in n trials at p=0.5. */
@@ -281,6 +281,10 @@
   function defaultThresholds(matchCount) {
     return { minApps: 12, minCaps: 3, minPairGames: 8, minVsGames: 8, minClose: 8, minSplit: 4, showApps: 7, showPairGames: 5 };
   }
+
+  /** Inline ⓘ that explains a term on hover, focus or tap. */
+  const tipHtml = (text) => `<span class="tip" tabindex="0" role="note" aria-label="${escapeHtml(text)}" data-tip="${escapeHtml(text)}">ⓘ</span>`;
+  const regularsTip = (t) => `Regulars have played ${t.showApps}+ games in the selected season(s). To qualify for individual awards you need ${t.minApps}+.`;
 
   const fmt = {
     pg: (v) => (v == null ? '–' : v.toFixed(2)),
@@ -450,8 +454,8 @@
       { detail: p => `wins ${fmt.pct(p.winPct)} vs team-mates' ${fmt.pct(p.expectedWinPct)} without them` }));
     awards[awards.length - 1].subjective = true;
 
-    // most one-sided rivalry by head-to-head win calc; ties go to the longer rivalry
-    const nem = rank(qVs, p => vsCalcOf(p), {
+    // most one-sided rivalry by head-to-head win %; ties go to the longer rivalry
+    const nem = rank(qVs, p => vsWinOf(p), {
       tiebreak: (a, b) => (b.vs.aW + b.vs.bW + b.vs.D) - (a.vs.aW + a.vs.bW + a.vs.D),
     });
     const nemLine = (p) => {
@@ -459,13 +463,13 @@
       return `${hi} ${hiW}–${loW} ${lo}${p.vs.D ? ` (${p.vs.D} D)` : ''}`;
     };
     awards.push({
-      id: 'nemesis', name: 'Nemesis', explanation: 'The most one-sided rivalry: best head-to-head win calc when on opposite teams (draws count half)',
+      id: 'nemesis', name: 'Nemesis', explanation: 'The most one-sided rivalry: best head-to-head win % when on opposite teams',
       rule: `min ${t.minVsGames} games against each other; ties go to the longer rivalry`,
       winners: nem.winners.map(pairName),
       credited: nem.winners.map(p => (p.vs.aW >= p.vs.bW ? p.a : p.b)),
       value: nem.winners.length ? nemLine(nem.winners[0]) : '',
-      detail: nem.winners.length ? `${fmt.pct(vsCalcOf(nem.winners[0]))} win calc head-to-head over ${nem.winners[0].vs.n} games` : '',
-      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · ${fmt.pct(vsCalcOf(p))}`),
+      detail: nem.winners.length ? `${fmt.pct(vsWinOf(nem.winners[0]))} win rate head-to-head over ${nem.winners[0].vs.n} games` : '',
+      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · ${fmt.pct(vsWinOf(p))}`),
     });
 
     applyAwardRules(awards, opts.voted || null);
@@ -734,7 +738,7 @@
     isPlayerName, byChrono, matchKey, gwLabel, seasons, filterBySeason, tracks, dataNotes, venueSplit, venueTable,
     record, addResult, decided, winRate, winCalc, sideResult, roster, ownGoals,
     buildPlayers, buildPairs, orientPair, pairingsFor, binomialP, addImpact,
-    defaultThresholds, computeAwards, applyAwardRules, AWARD_RULES, fmt,
+    defaultThresholds, computeAwards, applyAwardRules, AWARD_RULES, fmt, tipHtml, regularsTip,
     escapeHtml, sortableTable, toCsv, downloadText, mountThemeToggle, applyTheme, getTheme,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

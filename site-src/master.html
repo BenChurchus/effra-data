@@ -9,8 +9,8 @@
 <title>Effra Master Sheet</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <script>try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-<link rel="stylesheet" href="effra.css?v=3bb193250b">
-<script src="effra.js?v=897c8035e1" defer></script>
+<link rel="stylesheet" href="effra.css?v=37b9efc2a6">
+<script src="effra.js?v=d674435a3a" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -59,7 +59,7 @@
       <h2 id="h-players">Players</h2>
       <div class="controls">
         <label class="field grow">Filter<input type="search" id="player-filter" placeholder="Name…"></label>
-        <label class="field" style="width:auto;flex-direction:row"><span><input type="checkbox" id="only-qualified"> qualified only</span></label>
+        <label class="field" style="width:auto;flex-direction:row"><span><input type="checkbox" id="only-qualified"> qualified only <span id="qual-tip"></span></span></label>
         <button type="button" class="btn" id="csv-players">Download CSV</button>
       </div>
     </div>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const together = mine.filter(r => E.decided(r.with) >= t.minPairGames);
       const sorted = together.slice().sort((a, b) => b.withCalc - a.withCalc || b.with.n - a.with.n);
       if (sorted.length) { best.set(p.name, sorted[0]); worst.set(p.name, sorted[sorted.length - 1]); }
-      const opp = mine.filter(r => r.vs.n >= t.minVsGames && r.vs.L > r.vs.W).sort((a, b) => a.vsCalc - b.vsCalc || b.vs.n - a.vs.n);
+      const opp = mine.filter(r => r.vs.n >= t.minVsGames && r.vs.L > r.vs.W).sort((a, b) => a.vsPct - b.vsPct || b.vs.n - a.vs.n);
       if (opp.length) rival.set(p.name, opp[0]);
     }
     const q = (p) => p.apps >= t.minApps;
@@ -265,9 +265,10 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'impact', label: 'Impact', num: true, title: 'Win % minus team-mates-without', value: p => p.impact, html: p => (p.impact == null ? '–' : `<span class="${p.impact >= 0 ? 'r-W' : 'r-L'}">${fmt.signedPct(p.impact)}</span>`), csv: p => pct(p.impact) },
       { key: 'best', label: 'Best partner', value: p => best.get(p.name)?.other || '', html: p => { const r = best.get(p.name); return r ? `${esc(r.other)} <span class="muted">${fmt.pct(r.withCalc)} (${r.with.n})</span>` : '–'; }, csv: p => { const r = best.get(p.name); return r ? `${r.other} ${pct(r.withCalc)}% (${r.with.n})` : ''; } },
       { key: 'worst', label: 'Worst partner', value: p => worst.get(p.name)?.other || '', html: p => { const r = worst.get(p.name); return r ? `${esc(r.other)} <span class="muted">${fmt.pct(r.withCalc)} (${r.with.n})</span>` : '–'; }, csv: p => { const r = worst.get(p.name); return r ? `${r.other} ${pct(r.withCalc)}% (${r.with.n})` : ''; } },
-      { key: 'rival', label: 'Bogey opponent', title: 'Opponent they do worst against (head-to-head win calc)', value: p => rival.get(p.name)?.other || '', html: p => { const r = rival.get(p.name); return r ? `${esc(r.other)} <span class="muted">${fmt.wdl(r.vs)}, ${fmt.pct(r.vsCalc)}</span>` : '–'; }, csv: p => { const r = rival.get(p.name); return r ? `${r.other} ${fmt.wdl(r.vs)} ${pct(r.vsCalc)}%` : ''; } },
+      { key: 'rival', label: 'Bogey opponent', title: 'Opponent they do worst against (head-to-head win %)', value: p => rival.get(p.name)?.other || '', html: p => { const r = rival.get(p.name); return r ? `${esc(r.other)} <span class="muted">${fmt.wdl(r.vs)}, ${fmt.pct(r.vsPct)}</span>` : '–'; }, csv: p => { const r = rival.get(p.name); return r ? `${r.other} ${fmt.wdl(r.vs)} ${pct(r.vsPct)}%` : ''; } },
     ];
     const filter = $('player-filter').value.trim().toLowerCase();
+    $('qual-tip').innerHTML = E.tipHtml(`Qualified = ${t.minApps}+ games, the threshold for individual awards. Non-qualified players are dimmed and marked *.`);
     playerRows = players.filter(p => (!filter || p.name.toLowerCase().includes(filter)) && (!$('only-qualified').checked || q(p)));
     E.sortableTable($('players-table'), playerCols, playerRows, { sortKey: 'apps', rowAttrs: p => (q(p) ? '' : 'class="dim"') });
   }

@@ -237,11 +237,21 @@
     };
     const seasonName = ctx.year === 'all' ? 'All-time' : ctx.year;
     const all = ctx.players;
-    const regulars = all.filter(x => x.apps >= ctx.t.minApps);
+    const regulars = all.filter(x => x.apps >= (ctx.t.showApps ?? ctx.t.minApps));
     const pool = regulars.length >= 3 ? regulars : all;
     const slides = [];
     const first = p.games[0], last = p.games[p.games.length - 1];
     const pct = (key) => percentile(pool, key, p[key]);
+    const isRegular = pool.includes(p);
+    // per-game rank against the regulars (the player slotted in if they aren't one),
+    // so a big total from turning up every week doesn't flatter anyone
+    const rankPer = (key, filter = () => true) => rankOf(Array.from(new Set([...pool.filter(filter), p])), name, x => x[key]);
+    const perText = (r, what) => {
+      if (!r) return '';
+      if (!isRegular) return `That would be ${ordinal(r.rank)} among the regulars, on just ${p.apps} game${p.apps === 1 ? '' : 's'}`;
+      if (r.rank === 1) return `The best ${what} of the ${r.of} regulars`;
+      return r.rank <= r.of / 2 ? `${ordinal(r.rank)} best ${what} of the ${r.of} regulars` : `${ordinal(r.rank)} of the ${r.of} regulars ${what}`;
+    };
 
     // 0. club splash: the crest drops in, then auto-advances
     slides.push({ theme: 'splash', splash: true, kicker: 'Effra Rovers FC presents', big: `${esc(seasonName)}<br>Wrapped`, unit: '' });
@@ -277,13 +287,13 @@
     });
 
     // 3. goals + best game
-    const rGoals = rankOf(all, name, x => x.goals);
+    const rGoals = rankPer('gpg');
     const gPct = pct('gpg');
-    const goalsBand = p.goals === 0 ? 'goalsNone' : rGoals && rGoals.rank <= 2 ? 'goalsTop' : (gPct ?? 0) >= 0.5 ? 'goalsGood' : 'goalsLow';
+    const goalsBand = p.goals === 0 ? 'goalsNone' : isRegular && rGoals && rGoals.rank <= 2 ? 'goalsTop' : (gPct ?? 0) >= 0.5 ? 'goalsGood' : 'goalsLow';
     const bestGame = p.games.slice().sort((a, b) => b.goals - a.goals || E.byChrono(b, a))[0];
     slides.push({
-      theme: 'gold', kicker: say('h-goals', HEADS[p.goals ? 'goals' : 'goalsNone']), big: `${p.goals}`, unit: p.goals === 1 ? 'goal' : 'goals',
-      sub: p.goals ? `That’s ${fmt.pg(p.gpg)} a game. ${rankText(rGoals, 'goals')}.` : 'Nil. Nada. Zilch.',
+      theme: 'gold', kicker: say('h-goals', HEADS[p.goals ? 'goals' : 'goalsNone']), big: p.goals ? fmt.pg(p.gpg) : '0', unit: p.goals ? 'goals a game' : 'goals',
+      sub: p.goals ? `${p.goals} goal${p.goals === 1 ? '' : 's'} in ${p.apps} game${p.apps === 1 ? '' : 's'}. ${perText(rGoals, 'per game')}.` : 'Nil. Nada. Zilch.',
       extra: [
         say('goals', LINES[goalsBand]),
         bestGame && bestGame.goals >= 3
@@ -294,11 +304,11 @@
 
     // 4. assists (only where tracked)
     if (p.appsA) {
-      const rA = rankOf(all.filter(x => x.appsA), name, x => x.assists);
+      const rA = rankPer('apg', x => x.appsA);
       const aPct = pct('apg');
       slides.push({
-        theme: 'brand', kicker: say('h-assists', HEADS.assists), big: `${p.assists}`, unit: p.assists === 1 ? 'assist' : 'assists',
-        sub: `That’s ${fmt.pg(p.apg)} a game. ${rankText(rA, 'assists')}.`,
+        theme: 'brand', kicker: say('h-assists', HEADS.assists), big: fmt.pg(p.apg), unit: 'assists a game',
+        sub: `${p.assists} assist${p.assists === 1 ? '' : 's'} in ${p.appsA} game${p.appsA === 1 ? '' : 's'}. ${perText(rA, 'per game')}.`,
         extra: [say('assists', LINES[(aPct ?? 0) >= 0.5 ? 'assistsHigh' : 'assistsLow']),
           p.appsA < p.apps ? `<span class="w-note">Assists only recorded for ${p.appsA} of your ${p.apps} games.</span>` : ''].filter(Boolean).join('<br><br>'),
       });
@@ -427,7 +437,7 @@
 
     // 12. summary
     const tiles = [
-      ['Apps', p.apps], ['Goals', p.goals], p.appsA ? ['Assists', p.assists] : ['Goals/game', fmt.pg(p.gpg)],
+      ['Apps', p.apps], ['Goals/game', fmt.pg(p.gpg)], p.appsA ? ['Assists/game', fmt.pg(p.apg)] : ['Goals', p.goals],
       ['Win rate', fmt.pct(p.winPct)], ['Best run', `${s.win.length}W`],
       partners[0] ? ['Best partner', partners[0].other] : ['Worst run', `${s.loss.length}L`],
     ];

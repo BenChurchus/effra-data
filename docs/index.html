@@ -17,7 +17,7 @@
 <script>/* apply saved theme before first paint (no flash) */
 try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
-<link rel="stylesheet" href="effra.css?v=537c193054">
+<link rel="stylesheet" href="effra.css?v=7c1949c432">
 <script src="effra.js?v=31019865e7" defer></script>
 <script src="charts.js?v=ea5153b785" defer></script>
 <script src="wrapped.js?v=d4bcb3a5eb" defer></script>
@@ -395,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${kpi('Goals', p.goals, `${fmt.pg(p.gpg)} per game`, 'gold')}
           ${kpi('Assists', p.appsA ? p.assists : '–', p.appsA ? `${fmt.pg(p.apg)} per game${p.appsA < p.apps ? ` <span class="muted">(${p.appsA} tracked)</span>` : ''}` : 'not recorded this season')}
           ${kpi('Clean sheets', p.appsCS ? p.cs : '–', p.appsCS ? `${fmt.pct(p.csPct)} of games · ${fmt.pg(p.cspg)}/game` : 'not recorded this season')}
-          ${kpi('Captain', p.cap.n ? fmt.pct(p.capWinPct) : '–', p.cap.n ? `${p.cap.n} caps · ${fmt.wdlHtml(p.cap)}` : 'never captained', p.cap.n ? toneFor(p.capWinPct) : '')}
+          ${kpi('Captain', p.cap.n ? fmt.pct(p.capWinPct) : '–', p.cap.n ? `${p.cap.n} cap${p.cap.n === 1 ? "" : "s"} · ${fmt.wdlHtml(p.cap)}` : 'never captained', p.cap.n ? toneFor(p.capWinPct) : '')}
         </div>
         <div class="chips">
           <span>Longest win streak <b>${st.win.length}</b></span>
@@ -410,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3>Profile vs ${other ? esc(other.name) : 'squad'}</h3>
             ${C.legend([{ name: p.name, color: 'var(--series-1)' }, { name: other ? other.name : 'Squad median', color: 'var(--series-ref)' }])}
             <div id="radar"></div>
-            <details class="table-view" open><summary>Show as table</summary><div class="table-wrap" id="radar-table"></div></details>
+            <details class="table-view" open><summary>The numbers</summary><div id="radar-table"></div></details>
             <details class="explainer">
               <summary>How to read this</summary>
               <p>Each spoke is one stat, ranked against every regular this ${allSeasons() ? 'period' : 'season'}
@@ -461,7 +461,6 @@ document.addEventListener('DOMContentLoaded', () => {
         display: AXES.map((a, i) => `${a.show(p[a.key])} (${pv[i] == null ? '–' : ordinal(Math.round(pv[i] * 100))} pct)`) },
     ];
     C.radarChart($('radar'), { axes: AXES, series, title: `${p.name} percentile profile` });
-    const pctCell = (v) => (v == null ? '–' : `<span class="${v >= 0.67 ? 'r-W' : v < 0.33 ? 'r-L' : ''}">${ordinal(Math.round(v * 100))}</span>`);
     const ov = other ? AXES.map(a => percentile(poolUsed, a.key, other[a.key])) : [];
     // actual position (1st, 2nd...) among regulars, plus the player if they're not one
     const rankCell = (who, key) => {
@@ -471,11 +470,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const pos = field.filter(x => x[key] > me + 1e-12).length + 1;
       return `<b>${ordinal(pos)}</b><span class="muted"> / ${field.length}</span>`;
     };
-    $('radar-table').innerHTML = `<table class="data"><thead><tr><th>Stat</th><th class="num">${esc(p.name)}</th><th class="num" title="Position among regulars, 1st = best">Rank</th><th class="num" title="Share of regulars they beat">Percentile</th>${other ? `<th class="num">${esc(other.name)}</th><th class="num">Rank</th><th class="num">Percentile</th>` : '<th class="num">Squad median</th>'}</tr></thead><tbody>${
-      AXES.map((a, i) => `<tr><td>${a.label}</td><td class="num">${esc(a.show(p[a.key]).split(' ')[0])}</td><td class="num">${rankCell(p, a.key)}</td><td class="num">${pctCell(pv[i])}</td>${
-        other ? `<td class="num">${esc(a.show(other[a.key]).split(' ')[0])}</td><td class="num">${rankCell(other, a.key)}</td><td class="num">${pctCell(ov[i])}</td>`
-              : `<td class="num">${esc(a.show(median(poolUsed.map(x => x[a.key]))).split(' ')[0])}</td>`}</tr>`).join('')}</tbody></table>
-      <div class="sub" style="font-size:0.72rem;margin-top:4px"><b>Rank</b> = position among regulars (1st is best). <b>Percentile</b> = share of regulars they beat: <span class="r-W">top third</span>, middle, <span class="r-L">bottom third</span>.</div>`;
+    // one row per stat: value, where they sit in the squad (bar), and their rank
+    const third = (v) => (v == null ? '' : v >= 0.67 ? 'r-W' : v < 0.33 ? 'r-L' : '');
+    const rankText = (who, key, v) => {
+      const field = Array.from(new Set([...poolUsed, who])).filter(x => x[key] != null);
+      if (who[key] == null) return '–';
+      const pos = field.filter(x => x[key] > who[key] + 1e-12).length + 1;
+      return `<span class="${third(v)}">${ordinal(pos)}</span> of ${field.length}`;
+    };
+    const bar = (v, cls) => `<div class="sb-track"><span class="sb-fill ${cls}" style="width:${v == null ? 0 : Math.max(2, Math.round(v * 100))}%"></span><span class="sb-mid" title="Squad median"></span></div>`;
+    const num = (who, a) => esc(a.show(who[a.key]).split(' ')[0]);
+    $('radar-table').innerHTML = `<div class="statbars${other ? '' : ' solo'}">${AXES.map((a, i) => `
+      <div class="sb-row">
+        <div class="sb-head"><span class="sb-label">${a.label}</span><span class="sb-med">median ${esc(a.show(median(poolUsed.map(x => x[a.key]))).split(' ')[0])}</span></div>
+        <div class="sb-line"><span class="sb-who">${esc(p.name)}</span><b class="sb-val">${num(p, a)}</b>${bar(pv[i], 'me')}<span class="sb-rank">${rankText(p, a.key, pv[i])}</span></div>
+        ${other ? `<div class="sb-line"><span class="sb-who">${esc(other.name)}</span><b class="sb-val">${num(other, a)}</b>${bar(ov[i], 'ref')}<span class="sb-rank">${rankText(other, a.key, ov[i])}</span></div>` : ''}
+      </div>`).join('')}</div>
+      <div class="sub sb-key">Bar = share of the ${poolUsed.length} regulars they beat; the tick is the squad median. Rank: <span class="r-W">top third</span>, middle, <span class="r-L">bottom third</span>.</div>`;
 
     // line
     let g = 0, a = 0;

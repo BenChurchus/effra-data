@@ -151,6 +151,30 @@
 
   // ------------------------------------------------------------------ pairs
 
+  /** Leader's head-to-head win calc: (W + ½D) ÷ games, from whoever leads. */
+  function vsCalcOf(pr) {
+    const n = pr.vs.aW + pr.vs.bW + pr.vs.D;
+    return n ? (Math.max(pr.vs.aW, pr.vs.bW) + 0.5 * pr.vs.D) / n : null;
+  }
+
+  /**
+   * Two-sided p-value that a head-to-head win calc differs from 50%: each game
+   * scores 1 / ½ / 0, tested with a normal approximation using the maximum
+   * per-game variance (¼), which is conservative when there are draws.
+   */
+  function calcP(vs) {
+    const n = vs.aW + vs.bW + vs.D;
+    if (!n) return 1;
+    const z = Math.abs(vs.aW + 0.5 * vs.D - n / 2) / Math.sqrt(n / 4);
+    return Math.min(1, erfc(z / Math.SQRT2));
+  }
+  function erfc(x) { // Numerical Recipes erfc, |error| < 1.2e-7
+    const t = 1 / (1 + 0.5 * Math.abs(x));
+    const r = t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806
+      + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+
   /** Exact two-sided binomial test p-value for k successes in n trials at p=0.5. */
   function binomialP(k, n) {
     if (n === 0) return 1;
@@ -310,7 +334,7 @@
     const qCS = players.filter(p => p.appsCS >= t.minApps);
     const qCap = players.filter(p => decided(p.cap) >= t.minCaps);
     const qPair = pairs.filter(p => decided(p.with) >= t.minPairGames);
-    const qVs = pairs.filter(p => p.vs.aW + p.vs.bW >= t.minVsGames);
+    const qVs = pairs.filter(p => p.vs.aW + p.vs.bW + p.vs.D >= t.minVsGames);
     const appsRule = `min ${t.minApps} apps`;
 
     const names = (list) => list.map(p => p.name);
@@ -350,28 +374,28 @@
         (p, v) => `${fmt.pg(v)} CS/game · ${fmt.pct(p.csPct)} of games`, { pool: qCS, rule: `min ${t.minApps} apps with clean sheets recorded`, detail: p => `${p.cs} clean sheets in ${p.appsCS} apps` }),
       playerAward('soiled-sheets', 'Soiled Sheets', 'Fewest clean sheets per game', p => p.cspg,
         (p, v) => `${fmt.pg(v)} CS/game · ${fmt.pct(p.csPct)} of games`, { asc: true, pool: qCS, rule: `min ${t.minApps} apps with clean sheets recorded`, detail: p => `${p.cs} clean sheets in ${p.appsCS} apps` }),
-      playerAward('armband-anchor', 'Armband Anchor', 'Highest win rate as captain', p => p.capWinPct,
-        (p, v) => `${fmt.pct(v)} as captain`, { pool: qCap, rule: `min ${t.minCaps} captaincies`, detail: p => `${fmt.wdl(p.cap)} (W-D-L)` }),
-      playerAward('asleep-at-the-wheel', 'Asleep at the Wheel', 'Lowest win rate as captain', p => p.capWinPct,
-        (p, v) => `${fmt.pct(v)} as captain`, { asc: true, pool: qCap, rule: `min ${t.minCaps} captaincies`, detail: p => `${fmt.wdl(p.cap)} (W-D-L)` }),
-      playerAward('winners-always-win', 'Winners Always Win', 'Highest win %', p => p.winPct,
-        (p, v) => `${fmt.pct(v)} win rate`, { detail: p => `${fmt.wdl(p.rec)} (W-D-L)` }),
+      playerAward('armband-anchor', 'Armband Anchor', 'Highest win calc as captain (draws count half)', p => p.capWinCalc,
+        (p, v) => `${fmt.pct(v)} win calc as captain`, { pool: qCap, rule: `min ${t.minCaps} captaincies`, detail: p => `${fmt.wdl(p.cap)} (W-D-L)` }),
+      playerAward('asleep-at-the-wheel', 'Asleep at the Wheel', 'Lowest win calc as captain (draws count half)', p => p.capWinCalc,
+        (p, v) => `${fmt.pct(v)} win calc as captain`, { asc: true, pool: qCap, rule: `min ${t.minCaps} captaincies`, detail: p => `${fmt.wdl(p.cap)} (W-D-L)` }),
+      playerAward('winners-always-win', 'Winners Always Win', 'Highest win calc (draws count half)', p => p.winCalc,
+        (p, v) => `${fmt.pct(v)} win calc`, { detail: p => `${fmt.wdl(p.rec)} (W-D-L)` }),
       { ...playerAward('drawmaster-general', 'Drawmaster General', 'Highest draw %', p => p.drawPct,
         (p, v) => `${fmt.pct(v)} of games drawn`, { detail: p => `${p.rec.D} draws in ${p.apps} games` }) },
     );
 
     const pairAward = (id, name, explanation, asc) => {
-      const r = rank(qPair, p => p.withPct, { asc, tiebreak: (a, b) => decided(b.with) - decided(a.with) });
+      const r = rank(qPair, p => p.withCalc, { asc, tiebreak: (a, b) => decided(b.with) - decided(a.with) });
       return {
         id, name, explanation, rule: `min ${t.minPairGames} games together`,
         winners: r.winners.map(pairName),
-        value: r.value == null ? '' : `${fmt.pct(r.value)} together`,
+        value: r.value == null ? '' : `${fmt.pct(r.value)} win calc together`,
         detail: r.winners.length ? `${fmt.wdl(r.winners[0].with)} (W-D-L) in ${r.winners[0].with.n} games` : '',
-        runnersUp: runners(r, pairName, (p, v) => `${fmt.pct(v)} · ${fmt.wdl(p.with)}`),
+        runnersUp: runners(r, pairName, (p, v) => `${fmt.pct(v)} win calc · ${fmt.wdl(p.with)}`),
       };
     };
-    awards.push(pairAward('better-together', 'Better Together', 'Highest win % as a pair', false),
-      pairAward('gruesome-twosome', 'Gruesome Twosome', 'Lowest win % as a pair', true));
+    awards.push(pairAward('better-together', 'Better Together', 'Highest win calc as a pair (draws count half)', false),
+      pairAward('gruesome-twosome', 'Gruesome Twosome', 'Lowest win calc as a pair (draws count half)', true));
 
     // Chemistry: a pair's win calc together minus what each manages without
     // the other (averaged). Strips out "two good players are good together",
@@ -444,7 +468,8 @@
       { detail: p => `wins ${fmt.pct(p.winPct)} vs team-mates' ${fmt.pct(p.expectedWinPct)} without them` }));
     awards[awards.length - 1].subjective = true;
 
-    const nem = rank(qVs, p => -Math.log10(Math.max(p.vsP, 1e-12)), {
+    for (const p of qVs) p.vsCalcP = calcP(p.vs);
+    const nem = rank(qVs, p => -Math.log10(Math.max(p.vsCalcP, 1e-12)), {
       tiebreak: (a, b) => Math.abs(b.vs.aW - b.vs.bW) - Math.abs(a.vs.aW - a.vs.bW),
     });
     const nemLine = (p) => {
@@ -452,13 +477,13 @@
       return `${hi} ${hiW}–${loW} ${lo}${p.vs.D ? ` (${p.vs.D} D)` : ''}`;
     };
     awards.push({
-      id: 'nemesis', name: 'Nemesis', explanation: 'The two players with the most statistically significant win/loss record when on opposite teams',
-      rule: `min ${t.minVsGames} decided games against each other; exact binomial test`,
+      id: 'nemesis', name: 'Nemesis', explanation: 'The two players with the most statistically significant head-to-head win calc when on opposite teams (draws count half)',
+      rule: `min ${t.minVsGames} games against each other; test of win calc against 50%`,
       winners: nem.winners.map(pairName),
       credited: nem.winners.map(p => (p.vs.aW >= p.vs.bW ? p.a : p.b)),
       value: nem.winners.length ? nemLine(nem.winners[0]) : '',
-      detail: nem.winners.length ? `p = ${fmt.p(nem.winners[0].vsP)}${nem.winners[0].vsP >= 0.05 ? ' (not significant at 5%)' : ''}` : '',
-      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · p=${fmt.p(p.vsP)}`),
+      detail: nem.winners.length ? `${fmt.pct(vsCalcOf(nem.winners[0]))} win calc head-to-head · p = ${fmt.p(nem.winners[0].vsCalcP)}${nem.winners[0].vsCalcP >= 0.05 ? ' (not significant at 5%)' : ''}` : '',
+      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · p=${fmt.p(p.vsCalcP)}`),
     });
 
     applyAwardRules(awards, opts.voted || null);

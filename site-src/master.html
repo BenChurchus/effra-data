@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <script>try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="effra.css?v=7c1949c432">
-<script src="effra.js?v=31019865e7" defer></script>
+<script src="effra.js?v=a248c5b445" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const p of players) {
       const mine = E.pairingsFor(pairs, p.name);
       const together = mine.filter(r => E.decided(r.with) >= t.minPairGames);
-      const sorted = together.slice().sort((a, b) => b.withPct - a.withPct || b.with.n - a.with.n);
+      const sorted = together.slice().sort((a, b) => b.withCalc - a.withCalc || b.with.n - a.with.n);
       if (sorted.length) { best.set(p.name, sorted[0]); worst.set(p.name, sorted[sorted.length - 1]); }
       const opp = mine.filter(r => r.vs.W + r.vs.L >= t.minVsGames && r.vs.L > r.vs.W).sort((a, b) => a.vsP - b.vsP);
       if (opp.length) rival.set(p.name, opp[0]);

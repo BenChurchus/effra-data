@@ -183,7 +183,6 @@
   // if that slide doesn't appear for the player, it becomes their outro.
   const LORE = {
     Ben: { slot: 'win', line: 'Not the best player in the squad. But you built the website, so you stay.' },
-    Char: { slot: 'intro', line: 'Before we start: Ram would like his boots back from that KFC.' },
     Dave: { slot: 'goals', line: 'Built like a brick shithouse. Doesn’t pass the ball so much as launch it.' },
     Harry: { slot: 'win', line: 'Whatever the record says, still a better season than Spurs had.' },
     Jamal: { slot: 'apps', line: 'Down for the game. Somewhere else entirely.' },
@@ -667,7 +666,7 @@
     // count-up on the big number (skipped for reduced motion)
     const big = overlay.querySelector(`.w-slide[data-i="${state.i}"] .w-big`);
     const node = big && big.firstChild;
-    if (node && node.nodeType === 3 && /^\d+$/.test(node.textContent.trim()) && !reduceMotion()) {
+    if (!state.data.slides[state.i].splash && node && node.nodeType === 3 && /^\d+$/.test(node.textContent.trim()) && !reduceMotion()) {
       const target = Number(node.textContent.trim());
       const start = performance.now(), dur = Math.min(900, 300 + target * 15);
       const tick = (now) => {

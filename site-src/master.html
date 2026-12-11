@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <script>try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="effra.css?v=37b9efc2a6">
-<script src="effra.js?v=b25c33d802" defer></script>
+<script src="effra.js?v=a541aa0179" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -89,9 +89,12 @@
       <ul style="margin:0;padding-left:18px">
         <li>Per-game stats = total ÷ appearances. Win rates = wins ÷ (W + D + L). <b>Win calc</b> = (W + ½D) ÷ (W + D + L): draws count as half a win.</li>
         <li>Streaks run over each player's own appearances in order; missed weeks don't break a streak, a draw breaks win/loss streaks.</li>
+        <li><b>Chemistry</b> (trial Better Together / Gruesome Twosome): the pair's win calc together, minus the average of each player's win calc in the games they played <em>without</em> the other. The plain versions mostly reward two strong players being on the same team; chemistry asks whether they do better together than they do apart. It is noisier (it compares two smaller samples), so it needs 8+ games together and 4+ apart for each player.</li>
+        <li><b>Nemesis</b>: the head-to-head win % from the leader's side, wins ÷ all games against each other (a draw is a game not won), with 8+ games against each other. Ties go to the higher head-to-head win calc, then the longer rivalry.</li>
+        <li><b>Clean sheets</b> are counted per spell in goal, so one game can hold two. Clean sheets per game can therefore be higher than the % of games with one. Games where a player couldn't go in goal at all are left out of their rate.</li>
         <li>Win impact = player's win % minus the win % their team-mates have <em>without</em> them, weighted by games shared.</li>
         <li>G+A is only awarded if its winner is different from both the Golden Boot and Assist King winners.</li>
-        <li>Ties are shared. Default thresholds: 12+ apps for individual awards (11 doesn’t qualify), 8+ games for pairings (together, or decided games against each other for Nemesis), 3+ captaincies for the captain awards. Adjust them above to explore; Reset returns to these.</li>
+        <li>Ties are shared. Default thresholds: 12+ apps for individual awards (11 doesn’t qualify), 8+ games for pairings (together, or against each other for Nemesis), 3+ captaincies for the captain awards. Adjust them above to explore; Reset returns to these.</li>
         <li>Own goals are credited to no one.</li>
       </ul>
     </div>
@@ -215,6 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ${a.detail ? `<div class="a-detail">${esc(a.detail)}</div>` : ''}
         ${a.note ? `<div class="a-note">${esc(a.note)}</div>` : ''}
         ${a.pending && !a.notAwarded ? `<div class="a-note">⏳ ${esc(a.pending)}</div>` : ''}
+        ${a.method ? `<div class="a-detail"><b>How it’s worked out:</b> ${esc(a.method)}</div>` : ''}
         ${a.ruleText ? `<div class="a-rule">Rule: ${esc(a.ruleText)}</div>` : ''}
         ${a.runnersUp.length > 1 ? `<details><summary>Top ${a.runnersUp.length}</summary><ol>${a.runnersUp.map(r => `<li>${esc(r.label)} <span class="muted">${esc(r.value)}</span></li>`).join('')}</ol></details>` : ''}
         <div class="a-rule">${esc(a.rule)}</div>

@@ -407,7 +407,7 @@
       const aw = minus(A.rec, pr.with), bw = minus(B.rec, pr.with);
       if (decided(aw) < t.minSplit || decided(bw) < t.minSplit) continue;
       const expected = (winCalc(aw) + winCalc(bw)) / 2;
-      qChem.push({ ...pr, expected, chem: pr.withCalc - expected });
+      qChem.push({ ...pr, expected, aApart: winCalc(aw), bApart: winCalc(bw), aApartN: decided(aw), bApartN: decided(bw), chem: pr.withCalc - expected });
     }
     const chemAward = (id, name, explanation, asc) => {
       const r = rank(qChem, p => p.chem, { asc, tiebreak: (a, b) => decided(b.with) - decided(a.with) });
@@ -418,6 +418,10 @@
         value: r.value == null ? '' : `${fmt.signedPct(r.value)} vs apart`,
         detail: r.winners.length ? `${fmt.pct(r.winners[0].withCalc)} together vs ${fmt.pct(r.winners[0].expected)} apart · ${fmt.wdl(r.winners[0].with)} (W-D-L)` : '',
         runnersUp: runners(r, pairName, (p, v) => `${fmt.signedPct(v)} · ${fmt.pct(p.withCalc)} vs ${fmt.pct(p.expected)}`),
+        method: r.winners.length ? (() => {
+          const w = r.winners[0];
+          return `Together: ${fmt.wdl(w.with)} = ${fmt.pct(w.withCalc)} win calc. Apart: ${w.a} ${fmt.pct(w.aApart)} (${w.aApartN} games), ${w.b} ${fmt.pct(w.bApart)} (${w.bApartN} games); average ${fmt.pct(w.expected)}. Chemistry = ${fmt.pct(w.withCalc)} − ${fmt.pct(w.expected)} = ${fmt.signedPct(w.chem)}.`;
+        })() : '',
       };
     };
     awards.push(

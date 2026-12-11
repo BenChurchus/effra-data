@@ -43,7 +43,6 @@
     ],
     appsHigh: [
       'Do you even have a job?',
-      'Your other half must love Tuesdays and Thursdays.',
       'Never misses. Turning up, that is.',
       'More reliable than the actual pitch booking.',
       'Top of the poll every single week.',

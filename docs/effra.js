@@ -151,10 +151,13 @@
 
   // ------------------------------------------------------------------ pairs
 
-  /** Leader's head-to-head share of the wins: wins ÷ (wins + losses); draws don't count. */
+  /** Leader's head-to-head win %: wins ÷ all games against each other (draws count as not-wins). */
   function vsWinOf(pr) {
-    const n = pr.vs.aW + pr.vs.bW;
-    return n ? Math.max(pr.vs.aW, pr.vs.bW) / n : null;
+    return pr.vs.n ? Math.max(pr.vs.aW, pr.vs.bW) / pr.vs.n : null;
+  }
+  /** Leader's head-to-head win calc: (wins + ½ draws) ÷ games. */
+  function vsCalcOf(pr) {
+    return pr.vs.n ? (Math.max(pr.vs.aW, pr.vs.bW) + 0.5 * pr.vs.D) / pr.vs.n : null;
   }
 
   /** Exact two-sided binomial test p-value for k successes in n trials at p=0.5. */
@@ -320,8 +323,10 @@
     const qCS = players.filter(p => p.appsCS >= t.minApps);
     const qCap = players.filter(p => decided(p.cap) >= t.minCaps);
     const qPair = pairs.filter(p => decided(p.with) >= t.minPairGames);
-    const qVs = pairs.filter(p => p.vs.aW + p.vs.bW >= t.minVsGames);
+    const qVs = pairs.filter(p => p.vs.n >= t.minVsGames);
     const appsRule = `min ${t.minApps} apps`;
+    // clean sheets are counted per keeper stint, so one game can hold two
+    const csDetail = p => `${p.cs} clean sheets in ${p.appsCS} apps${p.cs > p.csGames ? ` (kept at least one in ${p.csGames} games; some games had two keeping stints)` : ''}`;
 
     const names = (list) => list.map(p => p.name);
     const runners = (r, label, val, n = 5) => r.ranked.slice(0, n).map(x => ({ label: label(x.it), value: val(x.it, x.v) }));
@@ -357,9 +362,9 @@
 
     awards.push(
       playerAward('cleanest-sheets', 'Cleanest Sheets', 'Most clean sheets per game', p => p.cspg,
-        (p, v) => `${fmt.pg(v)} CS/game · ${fmt.pct(p.csPct)} of games`, { pool: qCS, rule: `min ${t.minApps} apps with clean sheets recorded`, detail: p => `${p.cs} clean sheets in ${p.appsCS} apps` }),
+        (p, v) => `${fmt.pg(v)} CS/game`, { pool: qCS, rule: `min ${t.minApps} apps with clean sheets recorded`, detail: csDetail }),
       playerAward('soiled-sheets', 'Soiled Sheets', 'Fewest clean sheets per game', p => p.cspg,
-        (p, v) => `${fmt.pg(v)} CS/game · ${fmt.pct(p.csPct)} of games`, { asc: true, pool: qCS, rule: `min ${t.minApps} apps with clean sheets recorded`, detail: p => `${p.cs} clean sheets in ${p.appsCS} apps` }),
+        (p, v) => `${fmt.pg(v)} CS/game`, { asc: true, pool: qCS, rule: `min ${t.minApps} apps with clean sheets recorded`, detail: csDetail }),
       playerAward('armband-anchor', 'Armband Anchor', 'Highest win calc as captain (draws count half)', p => p.capWinCalc,
         (p, v) => `${fmt.pct(v)} win calc as captain`, { pool: qCap, rule: `min ${t.minCaps} captaincies`, detail: p => `${fmt.wdl(p.cap)} (W-D-L)` }),
       playerAward('asleep-at-the-wheel', 'Asleep at the Wheel', 'Lowest win calc as captain (draws count half)', p => p.capWinCalc,
@@ -454,22 +459,22 @@
       { detail: p => `wins ${fmt.pct(p.winPct)} vs team-mates' ${fmt.pct(p.expectedWinPct)} without them` }));
     awards[awards.length - 1].subjective = true;
 
-    // most one-sided rivalry on wins only (draws ignored); ties go to the longer rivalry
+    // most one-sided rivalry by head-to-head win %; ties go to win calc, then the longer rivalry
     const nem = rank(qVs, p => vsWinOf(p), {
-      tiebreak: (a, b) => (b.vs.aW + b.vs.bW) - (a.vs.aW + a.vs.bW),
+      tiebreak: (a, b) => (vsCalcOf(b) - vsCalcOf(a)) || (b.vs.n - a.vs.n),
     });
     const nemLine = (p) => {
       const [hi, lo, hiW, loW] = p.vs.aW >= p.vs.bW ? [p.a, p.b, p.vs.aW, p.vs.bW] : [p.b, p.a, p.vs.bW, p.vs.aW];
       return `${hi} ${hiW}–${loW} ${lo}${p.vs.D ? ` (${p.vs.D} D)` : ''}`;
     };
     awards.push({
-      id: 'nemesis', name: 'Nemesis', explanation: 'The most one-sided rivalry: biggest share of the head-to-head wins when on opposite teams (draws ignored)',
-      rule: `min ${t.minVsGames} decided games against each other; ties go to the longer rivalry`,
+      id: 'nemesis', name: 'Nemesis', explanation: 'The most one-sided rivalry: highest head-to-head win % when on opposite teams (draws count as not-wins)',
+      rule: `min ${t.minVsGames} games against each other; ties go to win calc, then the longer rivalry`,
       winners: nem.winners.map(pairName),
       credited: nem.winners.map(p => (p.vs.aW >= p.vs.bW ? p.a : p.b)),
       value: nem.winners.length ? nemLine(nem.winners[0]) : '',
-      detail: nem.winners.length ? `won ${fmt.pct(vsWinOf(nem.winners[0]))} of ${nem.winners[0].vs.aW + nem.winners[0].vs.bW} decided games head-to-head` : '',
-      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · ${fmt.pct(vsWinOf(p))}`),
+      detail: nem.winners.length ? `won ${fmt.pct(vsWinOf(nem.winners[0]))} of ${nem.winners[0].vs.n} games head-to-head · win calc ${fmt.pct(vsCalcOf(nem.winners[0]))}` : '',
+      runnersUp: runners(nem, pairName, p => `${nemLine(p)} · ${fmt.pct(vsWinOf(p))} (calc ${fmt.pct(vsCalcOf(p))})`),
     });
 
     applyAwardRules(awards, opts.voted || null);

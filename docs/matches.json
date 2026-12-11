@@ -2653,23 +2653,9 @@
     "team2_goals": 7,
     "team1_players": [
       {
-        "player": "Char",
+        "player": "LG",
         "is_captain": false,
-        "goals": 5,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 4,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jan",
-        "is_captain": false,
-        "goals": 2,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -2681,9 +2667,23 @@
         "clean_sheets": null
       },
       {
-        "player": "LG",
+        "player": "Jan",
         "is_captain": false,
-        "goals": null,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 4,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 5,
         "assists": null,
         "clean_sheets": null
       },
@@ -2696,13 +2696,6 @@
       }
     ],
     "team2_players": [
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Crell",
         "is_captain": false,
@@ -2737,6 +2730,13 @@
         "goals": null,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
       }
     ]
   },
@@ -2753,13 +2753,6 @@
     "team2_result": "L",
     "team2_goals": 7,
     "team1_players": [
-      {
-        "player": "Ewan",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Jez",
         "is_captain": false,
@@ -2794,18 +2787,32 @@
         "goals": null,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Ewan",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Crell",
+        "player": "Luke",
         "is_captain": false,
-        "goals": 1,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Joe",
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
         "is_captain": false,
         "goals": 2,
         "assists": null,
@@ -2819,23 +2826,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
+        "player": "Joe",
         "is_captain": false,
         "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Gman",
+        "player": "Crell",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Luke",
-        "is_captain": false,
-        "goals": null,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -2855,16 +2855,16 @@
     "team2_goals": 3,
     "team1_players": [
       {
-        "player": "Ben",
+        "player": "Crell",
         "is_captain": false,
-        "goals": null,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Crell",
+        "player": "Ben",
         "is_captain": false,
-        "goals": 3,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -2913,23 +2913,16 @@
         "clean_sheets": null
       },
       {
+        "player": "Nairn",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Will Mac",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Ewan",
-        "is_captain": false,
-        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -2941,9 +2934,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Nairn",
+        "player": "Ewan",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -2963,14 +2963,28 @@
     "team2_goals": 8,
     "team1_players": [
       {
-        "player": "Gman",
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Harry",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Dave",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -2989,41 +3003,13 @@
         "goals": null,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Nairn",
+        "player": "LG",
         "is_captain": false,
-        "goals": 4,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jamal",
-        "is_captain": false,
-        "goals": 1,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -3035,14 +3021,28 @@
         "clean_sheets": null
       },
       {
-        "player": "LG",
+        "player": "Bill",
         "is_captain": false,
-        "goals": null,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
         "player": "Will Mac",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Nairn",
+        "is_captain": false,
+        "goals": 4,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jamal",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -3078,14 +3078,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Ram",
+        "player": "LG",
         "is_captain": false,
         "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "LG",
+        "player": "Ram",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -3101,21 +3101,7 @@
     ],
     "team2_players": [
       {
-        "player": "Joel",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Nairn",
+        "player": "Dave",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -3129,9 +3115,23 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Nairn",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joel",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -3151,16 +3151,16 @@
     "team2_goals": 3,
     "team1_players": [
       {
-        "player": "Jules",
+        "player": "LG",
         "is_captain": false,
-        "goals": null,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Crell",
+        "player": "Jules",
         "is_captain": false,
-        "goals": 3,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -3172,9 +3172,9 @@
         "clean_sheets": null
       },
       {
-        "player": "LG",
+        "player": "Crell",
         "is_captain": false,
-        "goals": 2,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -3187,6 +3187,13 @@
       }
     ],
     "team2_players": [
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Joe",
         "is_captain": false,
@@ -3205,13 +3212,6 @@
         "player": "Dave",
         "is_captain": false,
         "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -3238,6 +3238,13 @@
     "team2_goals": 5,
     "team1_players": [
       {
+        "player": "LG",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Joel",
         "is_captain": false,
         "goals": null,
@@ -3245,14 +3252,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "LG",
+        "player": "Jez",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -3266,35 +3266,21 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Crell",
         "is_captain": false,
         "goals": 2,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Harry",
         "is_captain": false,
@@ -3303,7 +3289,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
+        "player": "Dave",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -3317,9 +3303,23 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Will Mac",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }
@@ -3339,23 +3339,9 @@
     "team2_goals": 5,
     "team1_players": [
       {
-        "player": "Crell",
+        "player": "Joel",
         "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Char",
-        "is_captain": false,
-        "goals": 1,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -3367,9 +3353,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Joel",
+        "player": "Crell",
         "is_captain": false,
-        "goals": null,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -3377,6 +3370,13 @@
         "player": "LG",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -3390,14 +3390,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
+        "player": "Joe",
         "is_captain": false,
         "goals": 2,
         "assists": null,
@@ -3411,9 +3404,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Joe",
+        "player": "Harry",
         "is_captain": false,
-        "goals": 2,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -3421,6 +3414,13 @@
         "player": "Dave",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }
@@ -3440,27 +3440,6 @@
     "team2_goals": 14,
     "team1_players": [
       {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jules",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Nairn",
         "is_captain": false,
         "goals": 3,
@@ -3480,25 +3459,39 @@
         "goals": 2,
         "assists": null,
         "clean_sheets": null
-      }
-    ],
-    "team2_players": [
+      },
       {
-        "player": "Will Mac",
+        "player": "Bill",
         "is_captain": false,
         "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Jules",
         "is_captain": false,
-        "goals": 6,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      }
+    ],
+    "team2_players": [
+      {
         "player": "LG",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Harry",
         "is_captain": false,
         "goals": 2,
         "assists": null,
@@ -3512,16 +3505,23 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Char",
         "is_captain": false,
-        "goals": null,
+        "goals": 6,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Will Mac",
         "is_captain": false,
         "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -3541,16 +3541,9 @@
     "team2_goals": 4,
     "team1_players": [
       {
-        "player": "Nairn",
+        "player": "Joel",
         "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 3,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -3576,14 +3569,35 @@
         "clean_sheets": null
       },
       {
-        "player": "Joel",
+        "player": "Nairn",
         "is_captain": false,
-        "goals": null,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
+      {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Will Mac",
         "is_captain": false,
@@ -3609,20 +3623,6 @@
         "player": "Kempy",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Char",
-        "is_captain": false,
-        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -3642,27 +3642,6 @@
     "team2_goals": 2,
     "team1_players": [
       {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Karun",
         "is_captain": false,
         "goals": null,
@@ -3677,9 +3656,30 @@
         "clean_sheets": null
       },
       {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Gman",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }
@@ -3689,27 +3689,6 @@
         "player": "Bill",
         "is_captain": false,
         "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jamal",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Ben",
-        "is_captain": false,
-        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -3724,6 +3703,27 @@
         "player": "Char",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jamal",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Ben",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -3750,20 +3750,6 @@
         "clean_sheets": null
       },
       {
-        "player": "Char",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Leo",
         "is_captain": false,
         "goals": null,
@@ -3783,16 +3769,23 @@
         "goals": null,
         "assists": null,
         "clean_sheets": null
-      }
-    ],
-    "team2_players": [
+      },
       {
-        "player": "Kempy",
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
         "is_captain": false,
         "goals": 1,
         "assists": null,
         "clean_sheets": null
-      },
+      }
+    ],
+    "team2_players": [
       {
         "player": "Jay",
         "is_captain": false,
@@ -3801,9 +3794,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "LG",
         "is_captain": false,
-        "goals": 4,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -3815,9 +3808,16 @@
         "clean_sheets": null
       },
       {
-        "player": "LG",
+        "player": "Jez",
         "is_captain": false,
-        "goals": null,
+        "goals": 4,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -3844,7 +3844,21 @@
     "team2_goals": 13,
     "team1_players": [
       {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Char",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -3858,20 +3872,6 @@
         "clean_sheets": null
       },
       {
-        "player": "LG",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Will Mac",
         "is_captain": false,
         "goals": null,
@@ -3879,7 +3879,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "LG",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -3888,13 +3888,6 @@
     ],
     "team2_players": [
       {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Joe",
         "is_captain": false,
         "goals": 4,
@@ -3902,23 +3895,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Joel",
+        "player": "Nairn",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 1,
+        "goals": 4,
         "assists": null,
         "clean_sheets": null
       },
@@ -3930,9 +3909,30 @@
         "clean_sheets": null
       },
       {
-        "player": "Nairn",
+        "player": "Kempy",
         "is_captain": false,
-        "goals": 4,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joel",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "OG",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -3951,6 +3951,34 @@
     "team2_result": "L",
     "team2_goals": 7,
     "team1_players": [
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Harry",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "LG",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Crell",
         "is_captain": false,
@@ -3971,48 +3999,20 @@
         "goals": 1,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "LG",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Harry",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Joe",
+        "player": "Jules",
         "is_captain": false,
-        "goals": 4,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Joe",
         "is_captain": false,
-        "goals": null,
+        "goals": 4,
         "assists": null,
         "clean_sheets": null
       },
@@ -4024,7 +4024,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Dave",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4038,7 +4038,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Jules",
+        "player": "Leo",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4067,6 +4067,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "LG",
         "is_captain": false,
         "goals": null,
@@ -4074,9 +4081,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Joe",
         "is_captain": false,
-        "goals": 3,
+        "goals": 4,
         "assists": null,
         "clean_sheets": null
       },
@@ -4093,20 +4100,27 @@
         "goals": null,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 4,
-        "assists": null,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Crell",
+        "player": "Will Mac",
         "is_captain": false,
-        "goals": 2,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Harry",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -4125,13 +4139,6 @@
         "clean_sheets": null
       },
       {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "OG",
         "is_captain": false,
         "goals": null,
@@ -4139,16 +4146,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Crell",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": null,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }
@@ -4175,6 +4175,34 @@
         "clean_sheets": null
       },
       {
+        "player": "Luke",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Karun",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Nairn",
         "is_captain": false,
         "goals": 6,
@@ -4189,35 +4217,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Luke",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Gman",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Karun",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4233,7 +4233,28 @@
         "clean_sheets": null
       },
       {
-        "player": "Nik",
+        "player": "Bill",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4247,30 +4268,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Kempy",
+        "player": "Nik",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 3,
         "assists": null,
         "clean_sheets": null
       }
@@ -4297,16 +4297,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Joel",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "LG",
-        "is_captain": false,
-        "goals": 1,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -4325,25 +4318,25 @@
         "clean_sheets": null
       },
       {
-        "player": "Joel",
+        "player": "Harry",
         "is_captain": false,
-        "goals": 2,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "LG",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Dave",
+        "player": "Will Mac",
         "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jamal",
-        "is_captain": false,
-        "goals": null,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -4355,16 +4348,23 @@
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Jamal",
         "is_captain": false,
-        "goals": 1,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
+        "player": "Dave",
         "is_captain": false,
-        "goals": 2,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -4391,6 +4391,13 @@
     "team2_goals": 8,
     "team1_players": [
       {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Jez",
         "is_captain": false,
         "goals": 2,
@@ -4405,9 +4412,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
+        "player": "Luke",
         "is_captain": false,
-        "goals": 3,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -4419,35 +4426,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Luke",
+        "player": "Bill",
         "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 6,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Joel",
         "is_captain": false,
@@ -4456,7 +4442,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Jamal",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -4470,9 +4456,23 @@
         "clean_sheets": null
       },
       {
-        "player": "Jamal",
+        "player": "Crell",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 6,
         "assists": null,
         "clean_sheets": null
       }
@@ -4492,20 +4492,6 @@
     "team2_goals": 6,
     "team1_players": [
       {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Bill",
         "is_captain": false,
         "goals": 1,
@@ -4513,9 +4499,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Ben",
+        "player": "Leo",
         "is_captain": false,
-        "goals": 1,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -4527,16 +4513,30 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Ben",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
         "is_captain": false,
         "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Jay",
+        "player": "Gman",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4564,14 +4564,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
+        "player": "Jay",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4579,6 +4572,13 @@
       },
       {
         "player": "Char",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4600,35 +4600,7 @@
     "team2_goals": 3,
     "team1_players": [
       {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Leo",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4640,18 +4612,39 @@
         "goals": 5,
         "assists": null,
         "clean_sheets": null
-      }
-    ],
-    "team2_players": [
+      },
       {
-        "player": "Dave",
+        "player": "Kempy",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      }
+    ],
+    "team2_players": [
+      {
+        "player": "Crell",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -4665,9 +4658,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Crell",
+        "player": "Char",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -4708,6 +4708,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Crell",
         "is_captain": false,
         "goals": 3,
@@ -4734,23 +4741,9 @@
         "goals": 1,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Kempy",
         "is_captain": false,
@@ -4759,7 +4752,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Gman",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4773,9 +4766,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Gman",
+        "player": "Dave",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -4802,27 +4802,6 @@
     "team2_goals": 5,
     "team1_players": [
       {
-        "player": "Luke",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Char",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Harry",
         "is_captain": false,
         "goals": null,
@@ -4837,6 +4816,27 @@
         "clean_sheets": null
       },
       {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Luke",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "LG",
         "is_captain": false,
         "goals": 1,
@@ -4846,23 +4846,9 @@
     ],
     "team2_players": [
       {
-        "player": "Gman",
+        "player": "Leo",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -4874,7 +4860,21 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4903,9 +4903,23 @@
     "team2_goals": 6,
     "team1_players": [
       {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "LG",
         "is_captain": false,
         "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -4917,7 +4931,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Gman",
+        "player": "Joel",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -4931,35 +4945,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Joel",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Crell",
         "is_captain": false,
         "goals": 1,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Dave",
         "is_captain": false,
@@ -4985,6 +4978,13 @@
         "player": "Joe",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Nairn",
+        "is_captain": false,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -7490,9 +7490,9 @@
     "team2_goals": 10,
     "team1_players": [
       {
-        "player": "Nairn",
+        "player": "Harry",
         "is_captain": false,
-        "goals": 4,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -7511,9 +7511,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Nairn",
         "is_captain": false,
-        "goals": null,
+        "goals": 4,
         "assists": null,
         "clean_sheets": null
       },
@@ -7533,6 +7533,27 @@
       }
     ],
     "team2_players": [
+      {
+        "player": "OG",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jamal",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Sinan",
         "is_captain": false,
@@ -7553,27 +7574,6 @@
         "goals": 2,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jamal",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
       }
     ]
   },
@@ -7591,14 +7591,21 @@
     "team2_goals": 15,
     "team1_players": [
       {
-        "player": "Char",
+        "player": "Nairn",
         "is_captain": false,
-        "goals": 2,
+        "goals": 5,
         "assists": null,
         "clean_sheets": null
       },
       {
         "player": "Kempy",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -7612,25 +7619,18 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Char",
         "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 5,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Gman",
+        "player": "Jamal",
         "is_captain": false,
-        "goals": 4,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -7642,16 +7642,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Joe",
+        "player": "Gman",
         "is_captain": false,
-        "goals": 2,
+        "goals": 4,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Jamal",
+        "player": "Joe",
         "is_captain": false,
-        "goals": 3,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -7685,21 +7685,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Joe",
+        "player": "Gman",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -7713,14 +7699,42 @@
         "clean_sheets": null
       },
       {
-        "player": "Gman",
+        "player": "Joe",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
+      {
+        "player": "Jacob",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "OG",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Nairn",
         "is_captain": false,
@@ -7736,13 +7750,6 @@
         "clean_sheets": null
       },
       {
-        "player": "Jacob",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Bill",
         "is_captain": false,
         "goals": 1,
@@ -7750,23 +7757,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Kempy",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }
@@ -7786,21 +7786,14 @@
     "team2_goals": 10,
     "team1_players": [
       {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 8,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Char",
+        "player": "Leo",
         "is_captain": false,
         "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Corin",
+        "player": "OG",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -7814,21 +7807,49 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Corin",
         "is_captain": false,
         "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "OG",
+        "player": "Char",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Nairn",
+        "is_captain": false,
+        "goals": 8,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
+      {
+        "player": "OG",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Harry",
         "is_captain": false,
@@ -7856,27 +7877,6 @@
         "goals": null,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
       }
     ]
   },
@@ -7894,6 +7894,13 @@
     "team2_goals": 3,
     "team1_players": [
       {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Bill",
         "is_captain": false,
         "goals": 1,
@@ -7904,20 +7911,6 @@
         "player": "Nik",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 8,
         "assists": null,
         "clean_sheets": null
       },
@@ -7934,32 +7927,18 @@
         "goals": 1,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 8,
+        "assists": null,
+        "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Marcus",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jay",
+        "player": "Crell",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -7973,9 +7952,30 @@
         "clean_sheets": null
       },
       {
-        "player": "Crell",
+        "player": "Marcus",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Nairn",
         "is_captain": false,
         "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jay",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -7995,16 +7995,16 @@
     "team2_goals": 3,
     "team1_players": [
       {
-        "player": "Gman",
+        "player": "Joe",
         "is_captain": false,
-        "goals": null,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Joe",
+        "player": "Sinan",
         "is_captain": false,
-        "goals": 3,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -8023,28 +8023,21 @@
         "clean_sheets": null
       },
       {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Crell",
         "is_captain": false,
         "goals": 2,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Sinan",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Will Mac",
         "is_captain": false,
@@ -8063,6 +8056,13 @@
         "player": "Bill",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Nairn",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -8096,9 +8096,9 @@
     "team2_goals": 7,
     "team1_players": [
       {
-        "player": "Nairn",
+        "player": "Dave",
         "is_captain": false,
-        "goals": 2,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -8110,14 +8110,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Nairn",
         "is_captain": false,
-        "goals": null,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Gman",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -8131,7 +8131,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Gman",
+        "player": "Jez",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -8139,27 +8139,6 @@
       }
     ],
     "team2_players": [
-      {
-        "player": "Char",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Luke",
         "is_captain": false,
@@ -8180,6 +8159,27 @@
         "goals": null,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
       }
     ]
   },
@@ -8197,21 +8197,7 @@
     "team2_goals": 6,
     "team1_players": [
       {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Ben",
+        "player": "Joe",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -8225,7 +8211,21 @@
         "clean_sheets": null
       },
       {
-        "player": "Joe",
+        "player": "Ben",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -8234,13 +8234,6 @@
     ],
     "team2_players": [
       {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Will Mac",
         "is_captain": false,
         "goals": 1,
@@ -8248,9 +8241,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
+        "player": "Crell",
         "is_captain": false,
-        "goals": null,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -8262,9 +8262,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Crell",
+        "player": "Bill",
         "is_captain": false,
-        "goals": 2,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -8291,23 +8291,9 @@
     "team2_goals": 8,
     "team1_players": [
       {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Corin",
+        "player": "Jez",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -8319,14 +8305,28 @@
         "clean_sheets": null
       },
       {
-        "player": "Kempy",
+        "player": "Corin",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Nairn",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -8335,14 +8335,14 @@
     ],
     "team2_players": [
       {
-        "player": "Char",
+        "player": "Harry",
         "is_captain": false,
         "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Leo",
         "is_captain": false,
         "goals": 2,
         "assists": null,
@@ -8363,16 +8363,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Luke",
         "is_captain": false,
-        "goals": 2,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Luke",
+        "player": "Char",
         "is_captain": false,
-        "goals": null,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }
@@ -8392,9 +8392,9 @@
     "team2_goals": 7,
     "team1_players": [
       {
-        "player": "Leo",
+        "player": "Jez",
         "is_captain": false,
-        "goals": 6,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -8413,9 +8413,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Leo",
         "is_captain": false,
-        "goals": 2,
+        "goals": 6,
         "assists": null,
         "clean_sheets": null
       },
@@ -8429,14 +8429,21 @@
     ],
     "team2_players": [
       {
-        "player": "Nairn",
+        "player": "Dan",
         "is_captain": false,
-        "goals": 4,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Kempy",
+        "player": "Ram",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Crell",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -8450,23 +8457,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Crell",
+        "player": "Kempy",
         "is_captain": false,
         "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Dan",
+        "player": "Nairn",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Ram",
-        "is_captain": false,
-        "goals": null,
+        "goals": 4,
         "assists": null,
         "clean_sheets": null
       }
@@ -8486,7 +8486,14 @@
     "team2_goals": 6,
     "team1_players": [
       {
-        "player": "Will Mac",
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 4,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -8500,23 +8507,16 @@
         "clean_sheets": null
       },
       {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Nairn",
         "is_captain": false,
         "goals": 5,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 4,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -8530,9 +8530,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Jacob",
+        "player": "Crell",
         "is_captain": false,
-        "goals": 3,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -8544,16 +8544,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Jacob",
         "is_captain": false,
-        "goals": null,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Crell",
+        "player": "Harry",
         "is_captain": false,
-        "goals": 2,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -8573,20 +8573,6 @@
     "team2_goals": 12,
     "team1_players": [
       {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jay",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Leo",
         "is_captain": false,
         "goals": 4,
@@ -8594,16 +8580,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Gman",
+        "player": "OG",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 1,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -8615,28 +8594,35 @@
         "clean_sheets": null
       },
       {
-        "player": "OG",
+        "player": "Kempy",
         "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      }
-    ],
-    "team2_players": [
-      {
-        "player": "Char",
-        "is_captain": false,
-        "goals": 3,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Dave",
+        "player": "Jay",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
       },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      }
+    ],
+    "team2_players": [
       {
         "player": "Will Mac",
         "is_captain": false,
@@ -8659,9 +8645,23 @@
         "clean_sheets": null
       },
       {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Jamal",
         "is_captain": false,
         "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -8681,9 +8681,9 @@
     "team2_goals": 8,
     "team1_players": [
       {
-        "player": "Corin",
+        "player": "Jez",
         "is_captain": false,
-        "goals": 2,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -8695,16 +8695,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
+        "player": "Will Mac",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
+        "player": "Corin",
         "is_captain": false,
-        "goals": null,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -8716,7 +8716,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Harry",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -8725,20 +8725,6 @@
     ],
     "team2_players": [
       {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Joe",
         "is_captain": false,
         "goals": 2,
@@ -8746,14 +8732,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
+        "player": "Kempy",
         "is_captain": false,
-        "goals": 3,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Kempy",
+        "player": "Luke",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -8767,7 +8753,21 @@
         "clean_sheets": null
       },
       {
-        "player": "Luke",
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "OG",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -8789,13 +8789,6 @@
     "team2_goals": 8,
     "team1_players": [
       {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Char",
         "is_captain": false,
         "goals": 3,
@@ -8810,6 +8803,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Crell",
         "is_captain": false,
         "goals": 2,
@@ -8817,35 +8817,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Will Mac",
         "is_captain": false,
-        "goals": 1,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Nik",
         "is_captain": false,
@@ -8857,6 +8836,27 @@
         "player": "Jay",
         "is_captain": false,
         "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -8883,13 +8883,6 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Sean",
         "is_captain": false,
         "goals": null,
@@ -8904,25 +8897,32 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": 4,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
+        "player": "Jez",
         "is_captain": false,
-        "goals": 4,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Luke",
+        "player": "Nairn",
         "is_captain": false,
-        "goals": 1,
+        "goals": 5,
         "assists": null,
         "clean_sheets": null
       },
@@ -8934,9 +8934,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Nairn",
+        "player": "Luke",
         "is_captain": false,
-        "goals": 5,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -8944,6 +8944,13 @@
         "player": "Crell",
         "is_captain": false,
         "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jamal",
+        "is_captain": false,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -8956,13 +8963,6 @@
       },
       {
         "player": "Corin",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jamal",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -8984,6 +8984,13 @@
     "team2_goals": 9,
     "team1_players": [
       {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Dan",
         "is_captain": false,
         "goals": 3,
@@ -8991,9 +8998,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Joe",
+        "player": "Joel",
         "is_captain": false,
-        "goals": 5,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -9005,21 +9012,28 @@
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Joe",
         "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Joel",
-        "is_captain": false,
-        "goals": null,
+        "goals": 5,
         "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Will Mac",
         "is_captain": false,
@@ -9035,23 +9049,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Sean",
         "is_captain": false,
         "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -9085,7 +9085,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Dan",
+        "is_captain": false,
+        "goals": 6,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
         "is_captain": false,
         "goals": 2,
         "assists": null,
@@ -9099,14 +9106,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Dan",
-        "is_captain": false,
-        "goals": 6,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Will Mac",
+        "player": "Jez",
         "is_captain": false,
         "goals": 2,
         "assists": null,
@@ -9165,16 +9165,16 @@
     "team2_goals": 5,
     "team1_players": [
       {
-        "player": "Joel",
+        "player": "Nik",
         "is_captain": false,
-        "goals": 1,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Nik",
+        "player": "Joel",
         "is_captain": false,
-        "goals": null,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -9202,13 +9202,6 @@
     ],
     "team2_players": [
       {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Dave",
         "is_captain": false,
         "goals": null,
@@ -9223,6 +9216,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Bill",
         "is_captain": false,
         "goals": null,
@@ -9230,7 +9230,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Will Mac",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -9259,14 +9259,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
+        "player": "Leo",
         "is_captain": false,
         "goals": 4,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Leo",
+        "player": "Jez",
         "is_captain": false,
         "goals": 4,
         "assists": null,
@@ -9280,7 +9280,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Bill",
         "is_captain": false,
         "goals": 4,
         "assists": null,
@@ -9303,9 +9303,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
+        "player": "Joe",
         "is_captain": false,
-        "goals": 1,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -9317,9 +9317,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Joe",
+        "player": "Will Mac",
         "is_captain": false,
-        "goals": 2,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -9339,6 +9339,13 @@
     "team2_goals": 13,
     "team1_players": [
       {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "OG",
         "is_captain": false,
         "goals": 1,
@@ -9346,14 +9353,14 @@
         "clean_sheets": null
       },
       {
-        "player": "Bart",
+        "player": "Jay",
         "is_captain": false,
-        "goals": 1,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Nik",
+        "player": "Bart",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -9367,9 +9374,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Jay",
+        "player": "Nik",
         "is_captain": false,
-        "goals": null,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -9379,16 +9386,23 @@
         "goals": 2,
         "assists": null,
         "clean_sheets": null
+      }
+    ],
+    "team2_players": [
+      {
+        "player": "Nairn",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "Kempy",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
-      }
-    ],
-    "team2_players": [
+      },
       {
         "player": "Leo",
         "is_captain": false,
@@ -9407,20 +9421,6 @@
         "player": "Char",
         "is_captain": false,
         "goals": 6,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -12140,6 +12140,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "LG",
         "is_captain": true,
         "goals": null,
@@ -12147,17 +12154,10 @@
         "clean_sheets": null
       },
       {
-        "player": "Dan",
+        "player": "Kempy",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
+        "goals": 1,
+        "assists": 3,
         "clean_sheets": null
       },
       {
@@ -12168,19 +12168,19 @@
         "clean_sheets": 1
       },
       {
-        "player": "Kempy",
+        "player": "Dan",
         "is_captain": false,
-        "goals": 1,
-        "assists": 3,
+        "goals": null,
+        "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Jacob",
-        "is_captain": true,
-        "goals": 3,
-        "assists": 1,
+        "player": "Luke",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       },
       {
@@ -12191,18 +12191,18 @@
         "clean_sheets": null
       },
       {
-        "player": "Luke",
+        "player": "JPH",
         "is_captain": false,
-        "goals": 1,
-        "assists": null,
+        "goals": 2,
+        "assists": 1,
         "clean_sheets": null
       },
       {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": 1
+        "player": "Jacob",
+        "is_captain": true,
+        "goals": 3,
+        "assists": 1,
+        "clean_sheets": null
       },
       {
         "player": "Will Mac",
@@ -12212,11 +12212,11 @@
         "clean_sheets": 1
       },
       {
-        "player": "JPH",
+        "player": "Gman",
         "is_captain": false,
-        "goals": 2,
-        "assists": 1,
-        "clean_sheets": null
+        "goals": null,
+        "assists": null,
+        "clean_sheets": 1
       }
     ]
   },
@@ -12258,18 +12258,18 @@
         "clean_sheets": 1
       },
       {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": 1
-      },
-      {
         "player": "Crell",
         "is_captain": false,
         "goals": 1,
         "assists": 1,
         "clean_sheets": null
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": 1
       },
       {
         "player": "Kempy",
@@ -12341,31 +12341,17 @@
     "team2_goals": 10,
     "team1_players": [
       {
-        "player": "Davis",
-        "is_captain": true,
+        "player": "OG",
+        "is_captain": false,
         "goals": 1,
         "assists": null,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 1,
         "clean_sheets": null
       },
       {
-        "player": "Char",
-        "is_captain": false,
-        "goals": null,
-        "assists": 3,
-        "clean_sheets": null
-      },
-      {
-        "player": "Dan",
+        "player": "Will Mac",
         "is_captain": false,
         "goals": 2,
-        "assists": null,
+        "assists": 2,
         "clean_sheets": null
       },
       {
@@ -12376,40 +12362,47 @@
         "clean_sheets": 1
       },
       {
-        "player": "Will Mac",
+        "player": "Dan",
         "is_captain": false,
         "goals": 2,
-        "assists": 2,
+        "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "OG",
+        "player": "Char",
+        "is_captain": false,
+        "goals": null,
+        "assists": 3,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
         "is_captain": false,
         "goals": 1,
-        "assists": null,
+        "assists": 1,
         "clean_sheets": null
+      },
+      {
+        "player": "Davis",
+        "is_captain": true,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": 1
       }
     ],
     "team2_players": [
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 2,
-        "assists": 2,
-        "clean_sheets": null
-      },
-      {
-        "player": "JPH",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "LG",
         "is_captain": false,
         "goals": null,
         "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 2,
         "clean_sheets": null
       },
       {
@@ -12424,6 +12417,13 @@
         "is_captain": false,
         "goals": 1,
         "assists": 2,
+        "clean_sheets": null
+      },
+      {
+        "player": "JPH",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
         "clean_sheets": null
       },
       {
@@ -12452,27 +12452,6 @@
     "team2_goals": 6,
     "team1_players": [
       {
-        "player": "Davis",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 2,
-        "clean_sheets": null
-      },
-      {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
-        "player": "Char",
-        "is_captain": false,
-        "goals": 3,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
         "player": "Bill",
         "is_captain": false,
         "goals": 4,
@@ -12485,6 +12464,27 @@
         "goals": 1,
         "assists": 3,
         "clean_sheets": 1
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": 1,
+        "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Davis",
+        "is_captain": false,
+        "goals": 1,
+        "assists": 2,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 3,
+        "assists": 1,
+        "clean_sheets": null
       }
     ],
     "team2_players": [
@@ -12493,13 +12493,6 @@
         "is_captain": false,
         "goals": 3,
         "assists": 1,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": true,
-        "goals": 1,
-        "assists": 3,
         "clean_sheets": null
       },
       {
@@ -12514,6 +12507,13 @@
         "is_captain": false,
         "goals": null,
         "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Crell",
+        "is_captain": true,
+        "goals": 1,
+        "assists": 3,
         "clean_sheets": null
       },
       {
@@ -12542,13 +12542,6 @@
     "team2_goals": 5,
     "team1_players": [
       {
-        "player": "Dave",
-        "is_captain": true,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
         "player": "Crell",
         "is_captain": false,
         "goals": 2,
@@ -12556,10 +12549,10 @@
         "clean_sheets": null
       },
       {
-        "player": "Ram",
+        "player": "Jacob",
         "is_captain": false,
-        "goals": null,
-        "assists": 4,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       },
       {
@@ -12570,19 +12563,40 @@
         "clean_sheets": 1
       },
       {
-        "player": "Jacob",
+        "player": "Ram",
         "is_captain": false,
-        "goals": 1,
-        "assists": null,
+        "goals": null,
+        "assists": 4,
         "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": true,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
       }
     ],
     "team2_players": [
       {
-        "player": "Kempy",
+        "player": "Char",
+        "is_captain": true,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Luke",
         "is_captain": false,
-        "goals": null,
-        "assists": 3,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "JPH",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       },
       {
@@ -12593,25 +12607,11 @@
         "clean_sheets": 1
       },
       {
-        "player": "JPH",
+        "player": "Kempy",
         "is_captain": false,
-        "goals": 1,
-        "assists": null,
+        "goals": null,
+        "assists": 3,
         "clean_sheets": null
-      },
-      {
-        "player": "Luke",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Char",
-        "is_captain": true,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": 1
       }
     ]
   },
@@ -12631,13 +12631,6 @@
     "team2_result": "L",
     "team2_goals": 1,
     "team1_players": [
-      {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": 1
-      },
       {
         "player": "Dave",
         "is_captain": false,
@@ -12660,21 +12653,35 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": 2,
-        "assists": 2,
-        "clean_sheets": 1
-      },
-      {
         "player": "Bill",
         "is_captain": true,
         "goals": 3,
         "assists": null,
         "clean_sheets": 1
+      },
+      {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 2,
+        "clean_sheets": 1
       }
     ],
     "team2_players": [
+      {
+        "player": "Kempy",
+        "is_captain": true,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Ram",
         "is_captain": false,
@@ -12690,16 +12697,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Will Mac",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": true,
-        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
@@ -12711,7 +12711,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
+        "player": "Char",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -12736,13 +12736,6 @@
     "team2_goals": 2,
     "team1_players": [
       {
-        "player": "Nik",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": 1
-      },
-      {
         "player": "JPH",
         "is_captain": true,
         "goals": 2,
@@ -12750,10 +12743,10 @@
         "clean_sheets": null
       },
       {
-        "player": "Jan",
+        "player": "Jez",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
+        "goals": 5,
+        "assists": 2,
         "clean_sheets": null
       },
       {
@@ -12764,14 +12757,28 @@
         "clean_sheets": 1
       },
       {
-        "player": "Jez",
+        "player": "Jan",
         "is_captain": false,
-        "goals": 5,
-        "assists": 2,
+        "goals": null,
+        "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Nik",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": 1
       }
     ],
     "team2_players": [
+      {
+        "player": "Joel",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Ram",
         "is_captain": true,
@@ -12799,13 +12806,6 @@
         "goals": 1,
         "assists": null,
         "clean_sheets": null
-      },
-      {
-        "player": "Joel",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
       }
     ]
   },
@@ -12826,6 +12826,20 @@
     "team2_goals": 5,
     "team1_players": [
       {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 1,
+        "assists": 2,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Harry",
         "is_captain": false,
         "goals": null,
@@ -12833,9 +12847,9 @@
         "clean_sheets": 2
       },
       {
-        "player": "Char",
+        "player": "Jay",
         "is_captain": false,
-        "goals": 3,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -12852,30 +12866,9 @@
         "goals": null,
         "assists": 2,
         "clean_sheets": null
-      },
-      {
-        "player": "Jay",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 2,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Dave",
         "is_captain": false,
@@ -12909,6 +12902,13 @@
         "is_captain": true,
         "goals": null,
         "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "OG",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       }
     ]
@@ -12930,6 +12930,34 @@
     "team2_goals": 2,
     "team1_players": [
       {
+        "player": "JPH",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
+        "player": "OG",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": true,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
         "player": "Jez",
         "is_captain": false,
         "goals": 1,
@@ -12944,34 +12972,6 @@
         "clean_sheets": null
       },
       {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "JPH",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": 1
-      },
-      {
         "player": "Char",
         "is_captain": false,
         "goals": null,
@@ -12979,23 +12979,23 @@
         "clean_sheets": 1
       },
       {
-        "player": "Will Mac",
-        "is_captain": true,
-        "goals": null,
-        "assists": 1,
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Joe",
-        "is_captain": true,
-        "goals": 1,
-        "assists": 1,
-        "clean_sheets": 1
+        "player": "Leo",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
       },
       {
-        "player": "Gman",
+        "player": "Ram",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -13009,17 +13009,24 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
         "player": "Davis",
         "is_captain": false,
         "goals": null,
         "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
         "clean_sheets": null
       },
       {
@@ -13030,18 +13037,11 @@
         "clean_sheets": null
       },
       {
-        "player": "Ram",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
+        "player": "Joe",
+        "is_captain": true,
+        "goals": 1,
+        "assists": 1,
+        "clean_sheets": 1
       }
     ]
   },
@@ -13069,17 +13069,10 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Jan",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
+        "player": "Dan",
+        "is_captain": true,
+        "goals": 2,
+        "assists": 2,
         "clean_sheets": null
       },
       {
@@ -13090,18 +13083,32 @@
         "clean_sheets": null
       },
       {
-        "player": "Dan",
-        "is_captain": true,
-        "goals": 2,
-        "assists": 2,
+        "player": "Jan",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Harry",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": 1
       }
     ],
     "team2_players": [
       {
-        "player": "Ram",
+        "player": "Crell",
         "is_captain": false,
-        "goals": 1,
+        "goals": 3,
+        "assists": 2,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": 5,
         "assists": 1,
         "clean_sheets": null
       },
@@ -13113,24 +13120,17 @@
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 5,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 3,
-        "assists": 2,
-        "clean_sheets": 1
-      },
-      {
         "player": "JPH",
         "is_captain": false,
         "goals": null,
         "assists": 4,
+        "clean_sheets": null
+      },
+      {
+        "player": "Ram",
+        "is_captain": false,
+        "goals": 1,
+        "assists": 1,
         "clean_sheets": null
       }
     ]
@@ -13159,18 +13159,18 @@
         "clean_sheets": 1
       },
       {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 2,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
         "player": "Jez",
         "is_captain": true,
         "goals": 1,
         "assists": 2,
         "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 1,
+        "clean_sheets": 1
       },
       {
         "player": "Bill",
@@ -13210,9 +13210,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
-        "is_captain": true,
-        "goals": 1,
+        "player": "Harry",
+        "is_captain": false,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -13238,9 +13238,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Harry",
-        "is_captain": false,
-        "goals": 3,
+        "player": "Will Mac",
+        "is_captain": true,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       }
@@ -13314,15 +13314,8 @@
     ],
     "team2_players": [
       {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": null,
-        "assists": 2,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
+        "player": "Dave",
+        "is_captain": true,
         "goals": null,
         "assists": null,
         "clean_sheets": 1
@@ -13335,8 +13328,8 @@
         "clean_sheets": null
       },
       {
-        "player": "Dave",
-        "is_captain": true,
+        "player": "Bill",
+        "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": 1
@@ -13347,6 +13340,13 @@
         "goals": null,
         "assists": 2,
         "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": null,
+        "assists": 2,
+        "clean_sheets": 1
       },
       {
         "player": "Jamal",
@@ -13374,6 +13374,27 @@
     "team2_goals": 4,
     "team1_players": [
       {
+        "player": "Ram",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Leo",
+        "is_captain": true,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
         "player": "Gman",
         "is_captain": false,
         "goals": null,
@@ -13388,31 +13409,10 @@
         "clean_sheets": 1
       },
       {
-        "player": "Leo",
-        "is_captain": true,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Joe",
         "is_captain": false,
         "goals": 1,
         "assists": 2,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Ram",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
         "clean_sheets": 1
       }
     ],
@@ -13421,27 +13421,6 @@
         "player": "Kempy",
         "is_captain": false,
         "goals": 2,
-        "assists": null,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Harry",
-        "is_captain": true,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Jez",
-        "is_captain": false,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Dan",
-        "is_captain": false,
-        "goals": null,
         "assists": null,
         "clean_sheets": 1
       },
@@ -13460,10 +13439,31 @@
         "clean_sheets": null
       },
       {
+        "player": "Dan",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
         "player": "Crell",
         "is_captain": false,
         "goals": null,
         "assists": 2,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Harry",
+        "is_captain": true,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
         "clean_sheets": 1
       }
     ]
@@ -13485,10 +13485,17 @@
     "team2_goals": 4,
     "team1_players": [
       {
-        "player": "Ewan",
+        "player": "Jez",
         "is_captain": false,
         "goals": 3,
-        "assists": 2,
+        "assists": 3,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Kempy",
+        "is_captain": true,
+        "goals": 1,
+        "assists": 1,
         "clean_sheets": null
       },
       {
@@ -13513,32 +13520,18 @@
         "clean_sheets": 1
       },
       {
-        "player": "Jez",
+        "player": "Ewan",
         "is_captain": false,
         "goals": 3,
-        "assists": 3,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Kempy",
-        "is_captain": true,
-        "goals": 1,
-        "assists": 1,
+        "assists": 2,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Leo",
+        "player": "Char",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": null,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -13557,6 +13550,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Dan",
         "is_captain": false,
         "goals": 1,
@@ -13564,9 +13564,9 @@
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Gman",
         "is_captain": false,
-        "goals": 3,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       }
@@ -13596,6 +13596,13 @@
         "clean_sheets": null
       },
       {
+        "player": "JPH",
+        "is_captain": true,
+        "goals": 1,
+        "assists": 2,
+        "clean_sheets": null
+      },
+      {
         "player": "Joe",
         "is_captain": false,
         "goals": 1,
@@ -13622,23 +13629,9 @@
         "goals": null,
         "assists": 1,
         "clean_sheets": null
-      },
-      {
-        "player": "JPH",
-        "is_captain": true,
-        "goals": 1,
-        "assists": 2,
-        "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "OG",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
       {
         "player": "Leo",
         "is_captain": false,
@@ -13654,6 +13647,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Ram",
         "is_captain": false,
         "goals": null,
@@ -13661,16 +13661,16 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
+        "player": "OG",
         "is_captain": false,
-        "goals": null,
+        "goals": 1,
         "assists": null,
         "clean_sheets": null
       },
       {
-        "player": "Bill",
+        "player": "Jez",
         "is_captain": false,
-        "goals": 1,
+        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -13700,9 +13700,30 @@
     "team2_goals": 4,
     "team1_players": [
       {
-        "player": "JPH",
+        "player": "Gman",
+        "is_captain": true,
+        "goals": 1,
+        "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Ram",
         "is_captain": false,
-        "goals": 2,
+        "goals": 3,
+        "assists": 3,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 3,
+        "assists": 2,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": 1,
         "assists": 2,
         "clean_sheets": null
       },
@@ -13714,42 +13735,14 @@
         "clean_sheets": 1
       },
       {
-        "player": "Jez",
+        "player": "JPH",
         "is_captain": false,
-        "goals": 1,
+        "goals": 2,
         "assists": 2,
-        "clean_sheets": null
-      },
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 3,
-        "assists": 2,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Ram",
-        "is_captain": false,
-        "goals": 3,
-        "assists": 3,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Gman",
-        "is_captain": true,
-        "goals": 1,
-        "assists": 1,
         "clean_sheets": null
       }
     ],
     "team2_players": [
-      {
-        "player": "Luke",
-        "is_captain": false,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": null
-      },
       {
         "player": "Dave",
         "is_captain": false,
@@ -13776,6 +13769,13 @@
         "is_captain": false,
         "goals": 1,
         "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Luke",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
         "clean_sheets": null
       },
       {
@@ -13804,10 +13804,24 @@
     "team2_goals": 3,
     "team1_players": [
       {
-        "player": "Kempy",
+        "player": "Luke",
+        "is_captain": true,
+        "goals": 3,
+        "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Nairn",
         "is_captain": false,
         "goals": 1,
-        "assists": null,
+        "assists": 3,
+        "clean_sheets": null
+      },
+      {
+        "player": "Conrad",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 1,
         "clean_sheets": null
       },
       {
@@ -13818,20 +13832,6 @@
         "clean_sheets": 1
       },
       {
-        "player": "Nairn",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 3,
-        "clean_sheets": null
-      },
-      {
-        "player": "Luke",
-        "is_captain": true,
-        "goals": 3,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
         "player": "Harry",
         "is_captain": false,
         "goals": null,
@@ -13839,16 +13839,30 @@
         "clean_sheets": 1
       },
       {
-        "player": "Conrad",
+        "player": "Kempy",
         "is_captain": false,
-        "goals": 2,
-        "assists": 1,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       }
     ],
     "team2_players": [
       {
         "player": "Joe",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 1,
+        "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -13862,20 +13876,6 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
-        "player": "Ram",
-        "is_captain": true,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
         "player": "Jay",
         "is_captain": false,
         "goals": null,
@@ -13883,10 +13883,10 @@
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
+        "player": "Ram",
+        "is_captain": true,
+        "goals": null,
+        "assists": 1,
         "clean_sheets": null
       }
     ]
@@ -13908,11 +13908,11 @@
     "team2_goals": 5,
     "team1_players": [
       {
-        "player": "JPH",
+        "player": "Will Mac",
         "is_captain": false,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
       },
       {
         "player": "Jez",
@@ -13920,13 +13920,6 @@
         "goals": 1,
         "assists": null,
         "clean_sheets": 1
-      },
-      {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
       },
       {
         "player": "Gman",
@@ -13941,6 +13934,13 @@
         "goals": 1,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "JPH",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
       },
       {
         "player": "Crell",
@@ -13959,9 +13959,23 @@
         "clean_sheets": null
       },
       {
-        "player": "Bill",
-        "is_captain": true,
-        "goals": null,
+        "player": "Dave",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Luke",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 1,
         "assists": 1,
         "clean_sheets": null
       },
@@ -13973,24 +13987,10 @@
         "clean_sheets": null
       },
       {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 1,
+        "player": "Bill",
+        "is_captain": true,
+        "goals": null,
         "assists": 1,
-        "clean_sheets": null
-      },
-      {
-        "player": "Luke",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Dave",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
         "clean_sheets": null
       }
     ]
@@ -14019,6 +14019,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Dan",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 2,
+        "clean_sheets": null
+      },
+      {
         "player": "JPH",
         "is_captain": false,
         "goals": null,
@@ -14026,11 +14033,11 @@
         "clean_sheets": 1
       },
       {
-        "player": "Dan",
-        "is_captain": false,
-        "goals": 2,
-        "assists": 2,
-        "clean_sheets": null
+        "player": "Joe",
+        "is_captain": true,
+        "goals": 3,
+        "assists": null,
+        "clean_sheets": 1
       },
       {
         "player": "Leo",
@@ -14045,13 +14052,6 @@
         "goals": 1,
         "assists": 4,
         "clean_sheets": null
-      },
-      {
-        "player": "Joe",
-        "is_captain": true,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": 1
       }
     ],
     "team2_players": [
@@ -14063,14 +14063,14 @@
         "clean_sheets": 1
       },
       {
-        "player": "Harry",
+        "player": "Ewan",
         "is_captain": false,
-        "goals": null,
+        "goals": 1,
         "assists": 1,
         "clean_sheets": null
       },
       {
-        "player": "Nairn",
+        "player": "Luke",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -14084,17 +14084,17 @@
         "clean_sheets": null
       },
       {
-        "player": "Luke",
+        "player": "Harry",
         "is_captain": false,
-        "goals": 1,
-        "assists": null,
+        "goals": null,
+        "assists": 1,
         "clean_sheets": null
       },
       {
-        "player": "Ewan",
+        "player": "Nairn",
         "is_captain": false,
         "goals": 1,
-        "assists": 1,
+        "assists": null,
         "clean_sheets": null
       }
     ]
@@ -14116,18 +14116,18 @@
     "team2_goals": 4,
     "team1_players": [
       {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
         "player": "Harry",
         "is_captain": false,
         "goals": null,
         "assists": 1,
         "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 2,
-        "assists": 3,
-        "clean_sheets": 1
       },
       {
         "player": "Dan",
@@ -14137,24 +14137,31 @@
         "clean_sheets": 1
       },
       {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 3,
+        "clean_sheets": 1
+      },
+      {
         "player": "Joe",
         "is_captain": false,
         "goals": 3,
         "assists": 4,
         "clean_sheets": null
-      },
-      {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": 1
       }
     ],
     "team2_players": [
       {
         "player": "JPH",
         "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": true,
         "goals": null,
         "assists": null,
         "clean_sheets": null
@@ -14177,13 +14184,6 @@
         "player": "Dave",
         "is_captain": false,
         "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Kempy",
-        "is_captain": true,
-        "goals": null,
         "assists": null,
         "clean_sheets": null
       },
@@ -14213,27 +14213,6 @@
     "team2_goals": 5,
     "team1_players": [
       {
-        "player": "Ben",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Harry",
-        "is_captain": true,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Char",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Jez",
         "is_captain": false,
         "goals": 1,
@@ -14253,13 +14232,48 @@
         "goals": null,
         "assists": 2,
         "clean_sheets": 1
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Harry",
+        "is_captain": true,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Ben",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
       }
     ],
     "team2_players": [
       {
+        "player": "Leo",
+        "is_captain": true,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
         "player": "JPH",
         "is_captain": false,
         "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Kempy",
+        "is_captain": false,
+        "goals": 3,
         "assists": null,
         "clean_sheets": null
       },
@@ -14271,20 +14285,6 @@
         "clean_sheets": 1
       },
       {
-        "player": "Kempy",
-        "is_captain": false,
-        "goals": 3,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Bill",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Nairn",
         "is_captain": false,
         "goals": null,
@@ -14292,11 +14292,11 @@
         "clean_sheets": 1
       },
       {
-        "player": "Leo",
-        "is_captain": true,
+        "player": "Bill",
+        "is_captain": false,
         "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
+        "assists": null,
+        "clean_sheets": null
       }
     ]
   },
@@ -14317,6 +14317,13 @@
     "team2_goals": 4,
     "team1_players": [
       {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 2,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "JPH",
         "is_captain": false,
         "goals": 1,
@@ -14341,13 +14348,6 @@
         "player": "Dave",
         "is_captain": false,
         "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Crell",
-        "is_captain": false,
-        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -14421,24 +14421,17 @@
     "team2_goals": 2,
     "team1_players": [
       {
+        "player": "Jez",
+        "is_captain": true,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
         "player": "Will Mac",
         "is_captain": false,
         "goals": null,
         "assists": 1,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Conrad",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
-        "player": "Nik",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
         "clean_sheets": 1
       },
       {
@@ -14463,21 +14456,21 @@
         "clean_sheets": null
       },
       {
-        "player": "Jez",
-        "is_captain": true,
-        "goals": null,
+        "player": "Conrad",
+        "is_captain": false,
+        "goals": 1,
         "assists": 1,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Nik",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
         "clean_sheets": 1
       }
     ],
     "team2_players": [
-      {
-        "player": "Crell",
-        "is_captain": true,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
-      },
       {
         "player": "Joe",
         "is_captain": false,
@@ -14512,6 +14505,13 @@
         "goals": 1,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Crell",
+        "is_captain": true,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
       }
     ]
   },
@@ -14531,13 +14531,6 @@
     "team2_result": "L",
     "team2_goals": 4,
     "team1_players": [
-      {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 2,
-        "assists": 3,
-        "clean_sheets": null
-      },
       {
         "player": "Gman",
         "is_captain": false,
@@ -14567,6 +14560,13 @@
         "clean_sheets": null
       },
       {
+        "player": "Joe",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 3,
+        "clean_sheets": null
+      },
+      {
         "player": "Jez",
         "is_captain": false,
         "goals": 4,
@@ -14575,6 +14575,20 @@
       }
     ],
     "team2_players": [
+      {
+        "player": "Ram",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Nairn",
+        "is_captain": true,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
       {
         "player": "Kempy",
         "is_captain": false,
@@ -14599,20 +14613,6 @@
       {
         "player": "Will Mac",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Ram",
-        "is_captain": false,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": null
-      },
-      {
-        "player": "Nairn",
-        "is_captain": true,
         "goals": null,
         "assists": null,
         "clean_sheets": null
@@ -14643,13 +14643,6 @@
         "clean_sheets": 1
       },
       {
-        "player": "Joe",
-        "is_captain": false,
-        "goals": 3,
-        "assists": 3,
-        "clean_sheets": 1
-      },
-      {
         "player": "Ben",
         "is_captain": false,
         "goals": null,
@@ -14664,11 +14657,11 @@
         "clean_sheets": 1
       },
       {
-        "player": "Crell",
+        "player": "Joe",
         "is_captain": false,
-        "goals": 2,
-        "assists": 1,
-        "clean_sheets": null
+        "goals": 3,
+        "assists": 3,
+        "clean_sheets": 1
       },
       {
         "player": "Leo",
@@ -14676,15 +14669,22 @@
         "goals": 4,
         "assists": null,
         "clean_sheets": 1
+      },
+      {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 1,
+        "clean_sheets": null
       }
     ],
     "team2_players": [
       {
-        "player": "Dave",
+        "player": "Char",
         "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": 1
+        "goals": 2,
+        "assists": 1,
+        "clean_sheets": null
       },
       {
         "player": "Harry",
@@ -14694,11 +14694,11 @@
         "clean_sheets": null
       },
       {
-        "player": "Char",
+        "player": "Dave",
         "is_captain": false,
-        "goals": 2,
-        "assists": 1,
-        "clean_sheets": null
+        "goals": null,
+        "assists": null,
+        "clean_sheets": 1
       },
       {
         "player": "Jez",
@@ -14740,10 +14740,10 @@
     "team2_goals": 12,
     "team1_players": [
       {
-        "player": "JPH",
-        "is_captain": true,
-        "goals": null,
-        "assists": 2,
+        "player": "Nik",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       },
       {
@@ -14768,10 +14768,10 @@
         "clean_sheets": null
       },
       {
-        "player": "Nik",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
+        "player": "JPH",
+        "is_captain": true,
+        "goals": null,
+        "assists": 2,
         "clean_sheets": null
       }
     ],
@@ -14830,13 +14830,6 @@
     "team2_goals": 3,
     "team1_players": [
       {
-        "player": "Harry",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
         "player": "Jez",
         "is_captain": true,
         "goals": 2,
@@ -14851,13 +14844,6 @@
         "clean_sheets": null
       },
       {
-        "player": "JPH",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Dave",
         "is_captain": false,
         "goals": null,
@@ -14865,7 +14851,21 @@
         "clean_sheets": 1
       },
       {
+        "player": "Harry",
+        "is_captain": false,
+        "goals": 1,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
         "player": "Gman",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "JPH",
         "is_captain": false,
         "goals": 1,
         "assists": null,
@@ -14881,11 +14881,25 @@
         "clean_sheets": 1
       },
       {
+        "player": "Dan",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
         "player": "Nairn",
         "is_captain": false,
         "goals": null,
         "assists": null,
         "clean_sheets": null
+      },
+      {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 1,
+        "assists": 1,
+        "clean_sheets": 1
       },
       {
         "player": "Thorny",
@@ -14895,25 +14909,11 @@
         "clean_sheets": null
       },
       {
-        "player": "Dan",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": 1
-      },
-      {
         "player": "Will Mac",
         "is_captain": false,
         "goals": null,
         "assists": 1,
         "clean_sheets": null
-      },
-      {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 1,
-        "assists": 1,
-        "clean_sheets": 1
       }
     ]
   },
@@ -14941,13 +14941,6 @@
         "clean_sheets": null
       },
       {
-        "player": "Nairn",
-        "is_captain": true,
-        "goals": null,
-        "assists": 1,
-        "clean_sheets": 1
-      },
-      {
         "player": "JPH",
         "is_captain": false,
         "goals": null,
@@ -14957,6 +14950,13 @@
       {
         "player": "Jez",
         "is_captain": false,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Nairn",
+        "is_captain": true,
         "goals": null,
         "assists": 1,
         "clean_sheets": 1
@@ -14978,20 +14978,6 @@
     ],
     "team2_players": [
       {
-        "player": "Gman",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Conrad",
-        "is_captain": false,
-        "goals": 1,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
         "player": "Char",
         "is_captain": false,
         "goals": 1,
@@ -15006,10 +14992,24 @@
         "clean_sheets": 1
       },
       {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
         "player": "Harry",
         "is_captain": true,
         "goals": null,
         "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Conrad",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
         "clean_sheets": null
       }
     ]
@@ -15031,11 +15031,25 @@
     "team2_goals": 4,
     "team1_players": [
       {
+        "player": "Leo",
+        "is_captain": false,
+        "goals": 2,
+        "assists": 2,
+        "clean_sheets": null
+      },
+      {
         "player": "Ben",
         "is_captain": true,
         "goals": null,
         "assists": 1,
         "clean_sheets": 1
+      },
+      {
+        "player": "Gman",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
       },
       {
         "player": "Jez",
@@ -15052,21 +15066,7 @@
         "clean_sheets": null
       },
       {
-        "player": "Leo",
-        "is_captain": false,
-        "goals": 2,
-        "assists": 2,
-        "clean_sheets": null
-      },
-      {
         "player": "Dan",
-        "is_captain": false,
-        "goals": null,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Gman",
         "is_captain": false,
         "goals": null,
         "assists": null,
@@ -15075,9 +15075,16 @@
     ],
     "team2_players": [
       {
-        "player": "Luke",
-        "is_captain": true,
+        "player": "Harry",
+        "is_captain": false,
         "goals": null,
+        "assists": 1,
+        "clean_sheets": null
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       },
@@ -15096,23 +15103,106 @@
         "clean_sheets": null
       },
       {
-        "player": "Will Mac",
-        "is_captain": false,
-        "goals": 2,
-        "assists": null,
-        "clean_sheets": null
-      },
-      {
-        "player": "Harry",
-        "is_captain": false,
+        "player": "Luke",
+        "is_captain": true,
         "goals": null,
-        "assists": 1,
+        "assists": null,
         "clean_sheets": null
       },
       {
         "player": "Dave",
         "is_captain": false,
         "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      }
+    ]
+  },
+  {
+    "source": "effra",
+    "year": 2026,
+    "gw": 56,
+    "venue": "Brixton",
+    "tracked": [
+      "goals",
+      "assists",
+      "clean_sheets",
+      "captain"
+    ],
+    "team1_result": "L",
+    "team1_goals": 2,
+    "team2_result": "W",
+    "team2_goals": 3,
+    "team1_players": [
+      {
+        "player": "Ram",
+        "is_captain": true,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Dave",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Crell",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Will Mac",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Joseph",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      }
+    ],
+    "team2_players": [
+      {
+        "player": "JPH",
+        "is_captain": true,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Bill",
+        "is_captain": false,
+        "goals": null,
+        "assists": 1,
+        "clean_sheets": 1
+      },
+      {
+        "player": "Jez",
+        "is_captain": false,
+        "goals": null,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Conrad",
+        "is_captain": false,
+        "goals": 1,
+        "assists": null,
+        "clean_sheets": null
+      },
+      {
+        "player": "Char",
+        "is_captain": false,
+        "goals": 2,
         "assists": null,
         "clean_sheets": null
       }

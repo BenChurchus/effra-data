@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <script>try { var t = localStorage.getItem('effra-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="effra.css?v=37b9efc2a6">
-<script src="effra.js?v=26b4eb56a2" defer></script>
+<script src="effra.js?v=09da4d883d" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -230,8 +230,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const together = mine.filter(r => E.decided(r.with) >= t.minPairGames);
       const sorted = together.slice().sort((a, b) => b.withCalc - a.withCalc || b.with.n - a.with.n);
       if (sorted.length) { best.set(p.name, sorted[0]); worst.set(p.name, sorted[sorted.length - 1]); }
-      const share = (r) => r.vs.W / (r.vs.W + r.vs.L);
-      const opp = mine.filter(r => r.vs.W + r.vs.L >= t.minVsGames && r.vs.L > r.vs.W).sort((a, b) => share(a) - share(b) || (b.vs.W + b.vs.L) - (a.vs.W + a.vs.L));
+      const theirPct = (r) => r.vs.L / r.vs.n, theirCalc = (r) => (r.vs.L + 0.5 * r.vs.D) / r.vs.n;
+      const opp = mine.filter(r => r.vs.n >= t.minVsGames && r.vs.L > r.vs.W).sort((a, b) => theirPct(b) - theirPct(a) || theirCalc(b) - theirCalc(a) || b.vs.n - a.vs.n);
       if (opp.length) rival.set(p.name, opp[0]);
     }
     const q = (p) => p.apps >= t.minApps;

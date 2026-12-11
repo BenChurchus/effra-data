@@ -81,6 +81,13 @@
   const CLOSE_MARGIN = 2;
 
   /** One row per player with every derived stat. */
+  // Spells when a player couldn't go in goal at all: those games are left out
+  // of their clean-sheet rate (numerator and denominator), not counted as zeros.
+  const NO_KEEPING = {
+    Crell: (g) => g.year === 2026 && g.gw < 36,
+  };
+  const csCounts = (name, g) => g.tracked.has('clean_sheets') && !(NO_KEEPING[name] && NO_KEEPING[name](g));
+
   function buildPlayers(matches) {
     const map = new Map();
     for (const m of matches.slice().sort(byChrono)) {
@@ -117,22 +124,23 @@
         if (Math.abs(g.teamGoals - g.oppGoals) <= CLOSE_MARGIN) addResult(close, g.result);
         if (g.result === 'W') goalsW += g.goals;
         if (g.result === 'L') goalsL += g.goals;
-        goals += g.goals; assists += g.assists; cs += g.cs;
+        goals += g.goals; assists += g.assists; if (csCounts(p.name, g)) cs += g.cs;
         if (g.tracked.has('assists')) goalsInATracked += g.goals;
       }
       const apps = p.games.length;
       // Per-game rates only over games whose scorecard recorded that stat
       // (2024/25 sheets recorded goals only), so old seasons don't count as zeros.
       const appsA = p.games.filter(g => g.tracked.has('assists')).length;
-      const appsCS = p.games.filter(g => g.tracked.has('clean_sheets')).length;
-      const csGames = p.games.filter(g => g.cs > 0).length;
+      const appsCS = p.games.filter(g => csCounts(p.name, g)).length;
+      const csGames = p.games.filter(g => csCounts(p.name, g) && g.cs > 0).length;
+      const csSkipped = p.games.filter(g => g.tracked.has('clean_sheets') && !csCounts(p.name, g)).length;
       const per = (n, d) => (d ? n / d : null);
       out.push({
         name: p.name, games: p.games, apps, appsA, appsCS, rec, cap,
         goals, assists, cs, ga: goals + assists,
         gpg: goals / apps, apg: per(assists, appsA), gapg: per(goalsInATracked + assists, appsA), cspg: per(cs, appsCS),
         // share of tracked appearances with a clean sheet credited (a game counts once)
-        csGames, csPct: per(csGames, appsCS),
+        csGames, csSkipped, csPct: per(csGames, appsCS),
         winPct: winRate(rec), capWinPct: winRate(cap), winCalc: winCalc(rec), capWinCalc: winCalc(cap),
         drawPct: per(rec.D, decided(rec)),
         close, closeCalc: winCalc(close),
@@ -326,7 +334,7 @@
     const qVs = pairs.filter(p => p.vs.n >= t.minVsGames);
     const appsRule = `min ${t.minApps} apps`;
     // clean sheets are counted per keeper stint, so one game can hold two
-    const csDetail = p => `${p.cs} clean sheets in ${p.appsCS} apps${p.cs > p.csGames ? ` (kept at least one in ${p.csGames} games; some games had two keeping stints)` : ''}`;
+    const csDetail = p => `${p.cs} clean sheets in ${p.appsCS} apps${p.cs > p.csGames ? ` (kept at least one in ${p.csGames} games; some games had two keeping stints)` : ''}${p.csSkipped ? ` · ${p.csSkipped} games left out when unable to go in goal` : ''}`;
 
     const names = (list) => list.map(p => p.name);
     const runners = (r, label, val, n = 5) => r.ranked.slice(0, n).map(x => ({ label: label(x.it), value: val(x.it, x.v) }));

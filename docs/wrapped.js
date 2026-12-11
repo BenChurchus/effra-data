@@ -177,7 +177,8 @@
   ];
 
   // Club in-jokes (supplied by the squad). The site is public, so keep these
-  // affectionate: no politics, jobs, love lives or anything genuinely personal.
+  // affectionate: no politics, jobs or anything genuinely personal, unless the
+  // player has signed off on it (Joel approved his).
   const LORE = {
     Ben: { tag: 'The data guy', line: 'Not the best player in the squad. But he built the website, so he stays.' },
     Char: { tag: 'Bootgate', line: 'Left Ram’s football boots in a KFC. Ram has not forgotten.' },
@@ -185,6 +186,7 @@
     Harry: { tag: 'Spurs fan', line: 'Supports Spurs. Has suffered enough, so we’ll go easy.' },
     Jamal: { tag: 'Missing in action', line: 'Down for the game. Somewhere else entirely.' },
     Jez: { tag: 'Revolutionary', line: 'A revolutionary on the streets. A dictator in the (Google) Sheets.' },
+    Joel: { tag: 'Sex pirate', line: 'Part footballer, mostly horny sex pirate. Sails in, plunders, sails off. Arr.' },
     Kempy: { tag: 'Sweaty', line: 'Treats a five-a-side like a cup final. Bring a towel.' },
     Nik: { tag: 'Off the beer', line: 'Swapped pints for a health kick. Annoyingly, it worked.' },
     Ram: { tag: 'Silk, no knees', line: 'Feet of a Brazilian, knees of a pensioner. Boots last seen in a KFC.' },

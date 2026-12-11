@@ -186,6 +186,7 @@
     Harry: { tag: 'Spurs fan', line: 'Supports Spurs. Has suffered enough, so we’ll go easy.' },
     Jamal: { tag: 'Missing in action', line: 'Down for the game. Somewhere else entirely.' },
     Jez: { tag: 'Revolutionary', line: 'A revolutionary on the streets. A dictator in the (Google) Sheets.' },
+    Joe: { tag: 'Urban planning influencer', line: 'Reads the pitch like a zoning map. Creates space, then posts about it.' },
     Joel: { tag: 'Sex pirate', line: 'Part footballer, mostly horny sex pirate. Sails in, plunders, sails off. Arr.' },
     Kempy: { tag: 'Sweaty', line: 'Treats a five-a-side like a cup final. Bring a towel.' },
     Nik: { tag: 'Off the beer', line: 'Swapped pints for a health kick. Annoyingly, it worked.' },

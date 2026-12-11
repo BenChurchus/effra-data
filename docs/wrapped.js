@@ -179,24 +179,27 @@
   // Club in-jokes (supplied by the squad). The site is public, so keep these
   // affectionate: no politics, jobs or anything genuinely personal, unless the
   // player has signed off on it (Joel approved his).
+  // Each in-joke replaces the normal banter line on the slide it fits (slot);
+  // if that slide doesn't appear for the player, it becomes their outro.
   const LORE = {
-    Ben: { tag: 'The data guy', line: 'Not the best player in the squad. But he built the website, so he stays.' },
-    Char: { tag: 'Bootgate', line: 'Left Ram’s football boots in a KFC. Ram has not forgotten.' },
-    Dave: { tag: 'Brick shithouse', line: 'Built like one. Doesn’t pass the ball so much as launch it.' },
-    Harry: { tag: 'Spurs fan', line: 'Supports Spurs. Has suffered enough, so we’ll go easy.' },
-    Jamal: { tag: 'Missing in action', line: 'Down for the game. Somewhere else entirely.' },
-    Jez: { tag: 'Revolutionary', line: 'A revolutionary on the streets. A dictator in the (Google) Sheets.' },
-    Joe: { tag: 'Urban planning influencer', line: 'Reads the pitch like a zoning map. Creates space, then posts about it.' },
-    Joel: { tag: 'Sex pirate', line: 'Part footballer, mostly horny sex pirate. Sails in, plunders, sails off. Arr.' },
-    Kempy: { tag: 'Sweaty', line: 'Treats a five-a-side like a cup final. Bring a towel.' },
-    Nik: { tag: 'Off the beer', line: 'Swapped pints for a health kick. Annoyingly, it worked.' },
-    Ram: { tag: 'Silk, no knees', line: 'Feet of a Brazilian, knees of a pensioner. Boots last seen in a KFC.' },
-    'Will Mac': { tag: 'Sound bloke', line: 'No notes. Genuinely just a sound bloke.' },
+    Ben: { slot: 'win', line: 'Not the best player in the squad. But you built the website, so you stay.' },
+    Char: { slot: 'intro', line: 'Before we start: Ram would like his boots back from that KFC.' },
+    Dave: { slot: 'goals', line: 'Built like a brick shithouse. Doesn’t pass the ball so much as launch it.' },
+    Harry: { slot: 'win', line: 'Whatever the record says, still a better season than Spurs had.' },
+    Jamal: { slot: 'apps', line: 'Down for the game. Somewhere else entirely.' },
+    Jez: { slot: 'gaffer', line: 'A revolutionary on the streets. A dictator in the (Google) Sheets.' },
+    Joe: { slot: 'assists', line: 'Reads the pitch like a zoning map. Creates space, then posts about it.' },
+    Joel: { slot: 'intro', line: 'Part footballer, mostly horny sex pirate. Sails in, plunders, sails off. Arr.' },
+    Kempy: { slot: 'apps', line: 'Treated every one of them like a cup final. Bring a towel.' },
+    Nik: { slot: 'win', line: 'Off the beer for a health kick. Annoyingly, the numbers say it worked.' },
+    Ram: { slot: 'apps', line: 'Feet of a Brazilian, knees of a pensioner. Would be more if the knees allowed.' },
+    'Will Mac': { slot: 'intro', line: 'No notes on the man. Genuinely just a sound bloke. The football, though…' },
   };
-  // Grudge matches: shown to both sides with their head-to-head record.
+  // Grudge matches: a line with the head-to-head record on the rivals slide
+  // (or the results slide if there isn't one), for both players.
   const DERBIES = [
-    { pair: ['Jez', 'Gman'], name: 'The housemate derby', line: 'Same house, opposite bibs. Someone’s doing the washing up.' },
-    { pair: ['Jez', 'Char'], name: 'The brother derby', line: 'Christmas dinner is going to be tense.' },
+    { pair: ['Jez', 'Gman'], name: 'Housemate derby', line: 'Same house, opposite bibs. Someone’s doing the washing up.' },
+    { pair: ['Jez', 'Char'], name: 'Brother derby', line: 'Christmas dinner is going to be tense.' },
   ];
 
   // Headlines are the hype; the sarcasm lives in the lines underneath.
@@ -254,7 +257,10 @@
     const isGaffer = name === GAFFER;
     const pick = picker(`${name}|${ctx.year}`);
     // the gaffer doesn't get lines about the gaffer (or himself)
+    const lore = LORE[name];
+    let loreUsed = false;
     const say = (slot, lines) => {
+      if (lore && !loreUsed && slot === lore.slot) { loreUsed = true; return lore.line; }
       const usable = isGaffer ? lines.filter(l => !/gaffer|godking|\bjez\b/i.test(l)) : lines;
       return pick(slot, usable.length ? usable : lines);
     };
@@ -292,7 +298,7 @@
       slides.push({
         theme: 'gold', kicker: 'The gaffer', big: `${run}`, unit: run === 1 ? 'match organised' : 'matches organised',
         sub: 'Pitches booked, polls posted, reserves juggled, bibs washed, debts chased.',
-        extra: pick('gaffer', [
+        extra: say('gaffer', [
           'Godking of Effra. Accept no imitations.',
           'Every “can I be first sub?” went through you. Saint.',
           'Unpaid, unthanked, occasionally accused of corruption. Respect.',
@@ -350,6 +356,8 @@
         bigWin ? `Biggest win: <b>${bigWin.teamGoals}–${bigWin.oppGoals}</b> in ${esc(E.gwLabel(bigWin))}.` : 'Still waiting on that first win…'].join('<br><br>'),
     });
 
+    const winSlide = slides[slides.length - 1];
+
     // 6. streaks
     const s = p.streaks;
     slides.push({
@@ -368,6 +376,7 @@
     });
 
     // 7. best partner / 8. nemesis
+    const beforeRivals = slides.length;
     const mine = E.pairingsFor(ctx.pairs, name);
     const minPair = Math.min(ctx.t.minPairGames, Math.max(3, Math.round(p.apps / 4)));
     const partners = mine.filter(r => E.decided(r.with) >= minPair).sort((a, b) => b.withPct - a.withPct || b.with.n - a.with.n);
@@ -398,6 +407,19 @@
         sub: `Against him you’re ${fmt.wdlHtml(victim.vs)}: ${fmt.pct(victim.vsPct)}. ${say('victim', LINES.victim)}`,
         extra: 'No nemesis. Nobody scares you. Yet.',
       });
+    }
+
+    // grudge matches go on the rivals slide (or the results slide without one)
+    const derbyLines = DERBIES.filter(d => d.pair.includes(name)).map(d => {
+      const other = d.pair.find(n => n !== name);
+      const v = mine.find(r => r.other === other)?.vs;
+      if (!v || !v.n) return '';
+      const score = v.W >= v.L ? `<b>${v.W}–${v.L}</b> to you` : `<b>${v.L}–${v.W}</b> to ${esc(other)}`;
+      return `${d.name} vs ${esc(other)}: ${score}${v.D ? ` (${v.D} drawn)` : ''}. ${d.line}`;
+    }).filter(Boolean);
+    if (derbyLines.length) {
+      const host = slides.length > beforeRivals ? slides[slides.length - 1] : winSlide;
+      host.extra = [host.extra, ...derbyLines].filter(Boolean).join('<br><br>');
     }
 
     // 9. captaincy
@@ -442,23 +464,6 @@
       });
     }
 
-    // 10c. club lore: the in-joke, then any grudge match with the record so far
-    const lore = LORE[name];
-    if (lore) {
-      slides.push({ theme: 'brand', kicker: 'Known around Effra as', big: esc(lore.tag), unit: '', sub: esc(lore.line) });
-    }
-    for (const d of DERBIES.filter(x => x.pair.includes(name))) {
-      const other = d.pair.find(n => n !== name);
-      const h2h = mine.find(r => r.other === other);
-      if (!h2h || !h2h.vs.n) continue;
-      const v = h2h.vs;
-      const verdict = v.W > v.L ? 'You’ve got the bragging rights.' : v.W < v.L ? `${esc(other)} has the bragging rights.` : 'Dead level. Nobody’s happy.';
-      slides.push({
-        theme: v.W >= v.L ? 'win' : 'loss', kicker: esc(d.name), big: `${v.W}–${v.L}`, unit: `vs ${esc(other)}${v.D ? `, ${v.D} drawn` : ''}`,
-        sub: `${esc(d.line)} ${verdict}`,
-      });
-    }
-
     // 11. player type
     const scored = TYPES.map(t => ({ ...t, pct: pct(t.key) })).filter(t => t.pct != null);
     const top = scored.slice().sort((a, b) => b.pct - a.pct)[0];
@@ -481,7 +486,7 @@
       ['Win rate', fmt.pct(p.winPct)], ['Best run', `${s.win.length}W`],
       partners[0] ? ['Best partner', partners[0].other] : ['Worst run', `${s.loss.length}L`],
     ];
-    const outro = say('outro', LINES.outro);
+    const outro = lore && !loreUsed ? lore.line : say('outro', LINES.outro);
     slides.push({
       theme: 'summary', kicker: `${esc(p.name)} · ${seasonName}`, big: esc(type.name), unit: '',
       summary: tiles.map(([k, v]) => [k, esc(v)]), share: true, extra: outro,

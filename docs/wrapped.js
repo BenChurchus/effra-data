@@ -32,6 +32,16 @@
   const picker = (seed) => (slot, lines) => lines[hash(`${seed}|${slot}`) % lines.length];
 
   const LINES = {
+    gosWin: [
+      'Peak you. Frame it.',
+      'Someone get this on a mural.',
+      'The rest of the season was just the warm-up act.',
+      'Mention it at every opportunity. We know you already do.',
+    ],
+    gosLoss: [
+      'Did everything and still lost. Football’s cruel.',
+      'One-man army. The other four were busy.',
+    ],
     intro: [
       'Let’s see if you were actually any good.',
       'The numbers don’t lie. Unlike you in the group chat.',
@@ -318,12 +328,28 @@
     const gPct = pct('gpg');
     const goalsBand = p.goals === 0 ? 'goalsNone' : isRegular && rGoals && rGoals.rank <= 2 ? 'goalsTop' : (gPct ?? 0) >= 0.5 ? 'goalsGood' : 'goalsLow';
     const bestGame = p.games.slice().sort((a, b) => b.goals - a.goals || E.byChrono(b, a))[0];
+    // Game of the season: the game furthest above the player's own median
+    // output, where output = goals + assists + clean sheets (each only counted
+    // where the scorecard recorded it). Ties go to a win, then the bigger margin.
+    const involve = (g) => g.goals + (g.tracked.has('assists') ? g.assists : 0) + (g.tracked.has('clean_sheets') ? g.cs : 0);
+    const med = (vals) => { const v = vals.slice().sort((x, y) => x - y), m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+    const RES = { W: 2, D: 1, L: 0 };
+    // compare like with like: older scorecards recorded goals only
+    const kind = (g) => ['assists', 'clean_sheets'].filter(k => g.tracked.has(k)).join();
+    const usualMap = new Map();
+    for (const g of p.games) { const k = kind(g); if (!usualMap.has(k)) usualMap.set(k, med(p.games.filter(x => kind(x) === k).map(involve))); }
+    const lift = (g) => involve(g) - usualMap.get(kind(g));
+    const gos = p.games.length >= 3 ? p.games.slice().sort((a, b) =>
+      (lift(b) - lift(a)) || (involve(b) - involve(a)) || (RES[b.result] ?? -1) - (RES[a.result] ?? -1)
+      || ((b.teamGoals - b.oppGoals) || 0) - ((a.teamGoals - a.oppGoals) || 0) || E.byChrono(b, a))[0] : null;
+    const gosLift = gos ? lift(gos) : 0;
+    const usual = gos ? usualMap.get(kind(gos)) : 0;
     slides.push({
       theme: 'gold', kicker: say('h-goals', HEADS[p.goals ? 'goals' : 'goalsNone']), big: p.goals ? fmt.pg(p.gpg) : '0', unit: p.goals ? 'goals a game' : 'goals',
       sub: p.goals ? `${p.goals} goal${p.goals === 1 ? '' : 's'} in ${p.apps} game${p.apps === 1 ? '' : 's'}. ${perText(rGoals, 'per game')}.` : 'Nil. Nada. Zilch.',
       extra: [
         say('goals', LINES[goalsBand]),
-        bestGame && bestGame.goals >= 3
+        bestGame && bestGame.goals >= 3 && !(gos && gosLift >= 2 && bestGame === gos)
           ? `Best day: <b>${bestGame.goals} goals</b> in ${esc(E.gwLabel(bestGame))}${bestGame.venue ? ` at ${esc(bestGame.venue)}` : ''} (${bestGame.result === 'W' ? 'won' : bestGame.result === 'L' ? 'lost, somehow,' : 'drew'} ${bestGame.teamGoals}–${bestGame.oppGoals}). ${say('bestDay', LINES.bestDay)}`
           : '',
       ].filter(Boolean).join('<br><br>'),
@@ -338,6 +364,26 @@
         sub: `${p.assists} assist${p.assists === 1 ? '' : 's'} in ${p.appsA} game${p.appsA === 1 ? '' : 's'}. ${perText(rA, 'per game')}.`,
         extra: [say('assists', LINES[(aPct ?? 0) >= 0.5 ? 'assistsHigh' : 'assistsLow']),
           p.appsA < p.apps ? `<span class="w-note">Assists only recorded for ${p.appsA} of your ${p.apps} games.</span>` : ''].filter(Boolean).join('<br><br>'),
+      });
+    }
+
+    // 4b. game of the season: only when it genuinely stands out from their usual
+    if (gos && gosLift >= 2) {
+      const bits = [
+        gos.goals ? `${gos.goals} goal${gos.goals === 1 ? '' : 's'}` : '',
+        gos.tracked.has('assists') && gos.assists ? `${gos.assists} assist${gos.assists === 1 ? '' : 's'}` : '',
+        gos.tracked.has('clean_sheets') && gos.cs ? `${gos.cs} clean sheet${gos.cs === 1 ? '' : 's'}` : '',
+      ].filter(Boolean);
+      const res = gos.result === 'W' ? 'won' : gos.result === 'L' ? 'lost, somehow,' : 'drew';
+      const score = gos.teamGoals != null ? ` ${gos.teamGoals}–${gos.oppGoals}` : '';
+      const what = ['goals', gos.tracked.has('assists') && 'assists', gos.tracked.has('clean_sheets') && 'clean sheets'].filter(Boolean);
+      const whatTxt = what.length > 1 ? `${what.slice(0, -1).join(', ')} and ${what[what.length - 1]}` : what[0];
+      slides.push({
+        theme: gos.result === 'L' ? 'navy' : 'gold',
+        kicker: ctx.year === 'all' ? 'Game of your Effra career' : 'Your game of the season',
+        big: esc(E.gwLabel(gos)), unit: gos.venue ? `at ${esc(gos.venue)}` : '',
+        sub: `<b>${bits.join(', ')}</b>, and you ${res}${score}.`,
+        extra: `${involve(gos)} ${whatTxt}${what.length > 1 ? ' combined' : ''}, against ${Number.isInteger(usual) ? usual : usual.toFixed(1)} in your typical game.<br><br>${say('gos', LINES[gos.result === 'L' ? 'gosLoss' : 'gosWin'])}`,
       });
     }
 

@@ -176,6 +176,26 @@
     'Blame the draw. Jez definitely didn’t fix it.',
   ];
 
+  // Club in-jokes (supplied by the squad). The site is public, so keep these
+  // affectionate: no politics, jobs, love lives or anything genuinely personal.
+  const LORE = {
+    Ben: { tag: 'The data guy', line: 'Not the best player in the squad. But he built the website, so he stays.' },
+    Char: { tag: 'Bootgate', line: 'Left Ram’s football boots in a KFC. Ram has not forgotten.' },
+    Dave: { tag: 'Brick shithouse', line: 'Built like one. Doesn’t pass the ball so much as launch it.' },
+    Harry: { tag: 'Spurs fan', line: 'Supports Spurs. Has suffered enough, so we’ll go easy.' },
+    Jamal: { tag: 'Missing in action', line: 'Down for the game. Somewhere else entirely.' },
+    Jez: { tag: 'Revolutionary', line: 'A revolutionary on the streets. A dictator in the (Google) Sheets.' },
+    Kempy: { tag: 'Sweaty', line: 'Treats a five-a-side like a cup final. Bring a towel.' },
+    Nik: { tag: 'Off the beer', line: 'Swapped pints for a health kick. Annoyingly, it worked.' },
+    Ram: { tag: 'Silk, no knees', line: 'Feet of a Brazilian, knees of a pensioner. Boots last seen in a KFC.' },
+    'Will Mac': { tag: 'Sound bloke', line: 'No notes. Genuinely just a sound bloke.' },
+  };
+  // Grudge matches: shown to both sides with their head-to-head record.
+  const DERBIES = [
+    { pair: ['Jez', 'Gman'], name: 'The housemate derby', line: 'Same house, opposite bibs. Someone’s doing the washing up.' },
+    { pair: ['Jez', 'Char'], name: 'The brother derby', line: 'Christmas dinner is going to be tense.' },
+  ];
+
   // Headlines are the hype; the sarcasm lives in the lines underneath.
   const HEADS = {
     apps: ['Reporting for duty', 'Clocking in', 'Turning up like a pro', 'Boots on, every week'],
@@ -416,6 +436,23 @@
         theme: 'navy', kicker: 'World Cup 2026 sweepstake', big: esc(drew[0]), unit: '',
         sub: drew.length > 1 ? `Also drew: ${drew.slice(1).map(esc).join(' &amp; ')}.` : 'One team. All eggs, one basket.',
         extra: special || say('sweep', SWEEP_GENERIC),
+      });
+    }
+
+    // 10c. club lore: the in-joke, then any grudge match with the record so far
+    const lore = LORE[name];
+    if (lore) {
+      slides.push({ theme: 'brand', kicker: 'Known around Effra as', big: esc(lore.tag), unit: '', sub: esc(lore.line) });
+    }
+    for (const d of DERBIES.filter(x => x.pair.includes(name))) {
+      const other = d.pair.find(n => n !== name);
+      const h2h = mine.find(r => r.other === other);
+      if (!h2h || !h2h.vs.n) continue;
+      const v = h2h.vs;
+      const verdict = v.W > v.L ? 'You’ve got the bragging rights.' : v.W < v.L ? `${esc(other)} has the bragging rights.` : 'Dead level. Nobody’s happy.';
+      slides.push({
+        theme: v.W >= v.L ? 'win' : 'loss', kicker: esc(d.name), big: `${v.W}–${v.L}`, unit: `vs ${esc(other)}${v.D ? `, ${v.D} drawn` : ''}`,
+        sub: `${esc(d.line)} ${verdict}`,
       });
     }
 

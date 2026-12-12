@@ -1,5 +1,247 @@
 [
   {
+    "season": 2026,
+    "award": "Armband Anchor",
+    "category": "Stats",
+    "explanation": "Highest Win Rate as captain",
+    "prize": "Special armband",
+    "kind": "medal",
+    "winners": [
+      "Gman"
+    ],
+    "detail": "83%"
+  },
+  {
+    "season": 2026,
+    "award": "Asleep at the Wheel",
+    "category": "Stats",
+    "explanation": "Lowest Win rate as captain",
+    "prize": "Special armband",
+    "kind": "medal",
+    "winners": [
+      "Dan"
+    ],
+    "detail": "17%"
+  },
+  {
+    "season": 2026,
+    "award": "Assist King",
+    "category": "Stats",
+    "explanation": "Most assists per game",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Joe"
+    ],
+    "detail": "1.52"
+  },
+  {
+    "season": 2026,
+    "award": "Better Together",
+    "category": "Stats",
+    "explanation": "Highest win% as a pair",
+    "prize": "2x Medal",
+    "kind": "medal",
+    "winners": [
+      "Dan",
+      "Joe"
+    ],
+    "detail": "+39%"
+  },
+  {
+    "season": 2026,
+    "award": "Choke",
+    "category": "Stats",
+    "explanation": "Loses close games",
+    "prize": "Spoon",
+    "kind": "booby",
+    "winners": [
+      "Char"
+    ],
+    "detail": "31%"
+  },
+  {
+    "season": 2026,
+    "award": "Cleanest Sheets",
+    "category": "Stats",
+    "explanation": "Most clean sheets/game",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Crell"
+    ],
+    "detail": "53%"
+  },
+  {
+    "season": 2026,
+    "award": "Clutch",
+    "category": "Stats",
+    "explanation": "Wins close games",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Kempy"
+    ],
+    "detail": "71%"
+  },
+  {
+    "season": 2026,
+    "award": "Data Darling",
+    "category": "Stats",
+    "explanation": "Subjective - but someone who stands out as an overperformer in the data",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Dave"
+    ],
+    "detail": ""
+  },
+  {
+    "season": 2026,
+    "award": "Drawmaster General",
+    "category": "Stats",
+    "explanation": "Highest Draw%",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Bill"
+    ],
+    "detail": "21%"
+  },
+  {
+    "season": 2026,
+    "award": "Flat Track Bully",
+    "category": "Stats",
+    "explanation": "Scores lots in wins compared to losses",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Leo"
+    ],
+    "detail": "+2.18"
+  },
+  {
+    "season": 2026,
+    "award": "Golden Boot",
+    "category": "Stats",
+    "explanation": "Most goals per game",
+    "prize": "Trophy",
+    "kind": "trophy",
+    "winners": [
+      "Joe"
+    ],
+    "detail": "2.06"
+  },
+  {
+    "season": 2026,
+    "award": "Got that Dawg in him",
+    "category": "Stats",
+    "explanation": "Scores lots in losses compared to wins",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Nik"
+    ],
+    "detail": "+0.1"
+  },
+  {
+    "season": 2026,
+    "award": "Gruesome Twosome",
+    "category": "Stats",
+    "explanation": "Lowest win% as a pair",
+    "prize": "2x wooden spoon",
+    "kind": "booby",
+    "winners": [
+      "Char",
+      "Gman"
+    ],
+    "detail": "-36%"
+  },
+  {
+    "season": 2026,
+    "award": "Nemesis",
+    "category": "Stats",
+    "explanation": "2 Players with the most statistically significant win/loss rate when in opposition",
+    "prize": "Medal, spoon",
+    "kind": "medal",
+    "winners": [
+      "Jez"
+    ],
+    "detail": "vs Ram; 94%"
+  },
+  {
+    "season": 2026,
+    "award": "Nemesis (spoon)",
+    "category": "Stats",
+    "explanation": "On the wrong end of Jez's nemesis record",
+    "prize": "Spoon",
+    "kind": "booby",
+    "winners": [
+      "Ram"
+    ],
+    "detail": "vs Jez"
+  },
+  {
+    "season": 2026,
+    "award": "Rainbow Road",
+    "category": "Stats",
+    "explanation": "Longest Win Streak",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Kempy"
+    ],
+    "detail": "7 - 9 undefeated"
+  },
+  {
+    "season": 2026,
+    "award": "Skid Mark",
+    "category": "Stats",
+    "explanation": "Longest Losing Streak",
+    "prize": "axee2525",
+    "kind": "medal",
+    "winners": [
+      "Ben"
+    ],
+    "detail": "7"
+  },
+  {
+    "season": 2026,
+    "award": "Soiled Sheets",
+    "category": "Stats",
+    "explanation": "Least clean sheets/game",
+    "prize": "Wooden spoon",
+    "kind": "booby",
+    "winners": [
+      "Jan"
+    ],
+    "detail": "17%"
+  },
+  {
+    "season": 2026,
+    "award": "Winners always Win",
+    "category": "Stats",
+    "explanation": "Highest win%",
+    "prize": "Trophy",
+    "kind": "trophy",
+    "winners": [
+      "Jez"
+    ],
+    "detail": "65%"
+  },
+  {
+    "season": 2026,
+    "award": "Wooden Boot",
+    "category": "Stats",
+    "explanation": "Least goals per game",
+    "prize": "Wood chip/donkey",
+    "kind": "booby",
+    "winners": [
+      "Nik"
+    ],
+    "detail": "0.29"
+  },
+  {
     "season": 2025,
     "award": "Better Together",
     "category": "Stats",
@@ -106,8 +348,8 @@
     "award": "Skid Mark",
     "category": "Stats",
     "explanation": "Longest Losing Streak",
-    "prize": "Wooden spoon",
-    "kind": "booby",
+    "prize": "axee2525",
+    "kind": "medal",
     "winners": [
       "Char"
     ],
@@ -384,8 +626,8 @@
     "award": "Skid Mark",
     "category": "Stats",
     "explanation": "Longest Losing Streak",
-    "prize": "Wooden spoon",
-    "kind": "booby",
+    "prize": "axee2525",
+    "kind": "medal",
     "winners": [
       "Char"
     ],

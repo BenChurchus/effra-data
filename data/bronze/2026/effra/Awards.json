@@ -8,9 +8,7 @@
     "Winner 26",
     "Winner 25",
     "Winner 24",
-    null,
-    null,
-    "Potential ideas"
+    "Order"
   ],
   [
     "M",
@@ -18,13 +16,11 @@
     "Stats",
     "Most goals per game",
     "Trophy",
-    null,
+    "Joe (2.06)",
     "Nairn (3.15) ",
     "Nairn (2.29)",
-    null,
-    null,
-    "Gaffer's Bain",
-    "most drops"
+    15.0,
+    "JB"
   ],
   [
     "M",
@@ -32,13 +28,11 @@
     "Stats",
     "Least goals per game",
     "Wood chip/donkey",
-    null,
+    "Nik (0.29)",
     "George (0.58) ",
     "George (0.22)",
-    null,
-    null,
-    "Gaffer's Pet",
-    "Fastest drafter"
+    14.0,
+    "JB"
   ],
   [
     "M",
@@ -46,9 +40,11 @@
     "Stats",
     "Most assists per game",
     "Medal",
-    null,
+    "Joe (1.52)",
     "N/A",
-    "N/A"
+    "N/A",
+    10.0,
+    "JB"
   ],
   [
     "C",
@@ -56,7 +52,7 @@
     "Stats",
     "Most goals and assists combined per game (only awarded if different from both assist king and golden boot)",
     "Medal",
-    null,
+    "N/A",
     "N/A",
     "N/A",
     null,
@@ -70,11 +66,11 @@
     "Stats",
     "Most clean sheets/game",
     "Medal",
-    null,
+    "Crell (53%)",
     "N/A",
     "N/A",
-    null,
-    null,
+    7.0,
+    "JB",
     "C",
     13
   ],
@@ -84,11 +80,11 @@
     "Stats",
     "Least clean sheets/game",
     "Wooden spoon",
-    null,
+    "Jan (17%)",
     "N/A",
     "N/A",
-    null,
-    null,
+    6.0,
+    "JB",
     "R",
     5
   ],
@@ -98,9 +94,11 @@
     "Stats",
     "Highest Win Rate as captain",
     "Special armband",
-    null,
+    "Gman (83%)",
     "N/A",
-    "N/A"
+    "N/A",
+    5.0,
+    "JB"
   ],
   [
     "M",
@@ -108,9 +106,11 @@
     "Stats",
     "Lowest Win rate as captain",
     "Special armband",
-    null,
+    "Dan (17%)",
     "N/A",
-    "N/A"
+    "N/A",
+    4.0,
+    "JB"
   ],
   [
     "M",
@@ -118,9 +118,11 @@
     "Stats",
     "Highest win%",
     "Trophy",
-    null,
+    "Jez (65%)",
     "Joe (65%)",
-    "Jan (73%)"
+    "Jan (73%)",
+    18.0,
+    "BC"
   ],
   [
     "M",
@@ -128,9 +130,11 @@
     "Stats",
     "Highest win% as a pair",
     "2x Medal",
-    null,
+    "Dan + Joe (+39%)",
     "Bill + Kempy (75%)",
-    "Jez + Harry (81%)"
+    "Jez + Harry (81%)",
+    12.0,
+    "BC"
   ],
   [
     "M",
@@ -138,9 +142,11 @@
     "Stats",
     "Lowest win% as a pair",
     "2x wooden spoon",
-    null,
+    "Char + Gman (-36%)",
     "Nairn + Kempy (28%)",
-    "Dave + Char (18%)"
+    "Dave + Char (18%)",
+    11.0,
+    "BC"
   ],
   [
     "C",
@@ -148,9 +154,11 @@
     "Stats",
     "Highest Draw%",
     "Medal",
-    null,
+    "Bill (21%)",
     "N/A",
-    "N/A"
+    "N/A",
+    1.0,
+    "JB"
   ],
   [
     "M",
@@ -158,9 +166,11 @@
     "Stats",
     "Longest Win Streak",
     "Medal",
-    null,
+    "Kempy (7 - 9 undefeated)",
     "Joe, Crell, Gman, Char, Bill (7)",
-    "Harry (11)"
+    "Harry (11)",
+    9.0,
+    "BC"
   ],
   [
     "C",
@@ -168,7 +178,7 @@
     "Stats",
     "Longest scoring streak",
     "Medal",
-    null,
+    "N/A",
     "N/A",
     "N/A"
   ],
@@ -177,10 +187,12 @@
     "Skid Mark",
     "Stats",
     "Longest Losing Streak",
-    "Wooden spoon",
-    null,
+    "axee2525",
+    "Ben (7)",
     "Char (5)",
-    "Char (12)"
+    "Char (12)",
+    8.0,
+    "BC"
   ],
   [
     "C",
@@ -188,9 +200,11 @@
     "Stats",
     "Subjective - but someone who stands out as an overperformer in the data",
     "Medal",
-    null,
+    "Dave",
     "N/A",
-    "Bill"
+    "Bill",
+    19.0,
+    "JB"
   ],
   [
     "M",
@@ -198,19 +212,23 @@
     "Stats",
     "2 Players with the most statistically significant win/loss rate when in opposition",
     "Medal, spoon",
-    null,
+    "Jez (vs Ram) (94%)",
     "Bill (vs Harry) (76%)",
-    "Kempy (vs Dave)"
+    "Kempy (vs Dave)",
+    13.0,
+    "BC"
   ],
   [
     "C",
     "Clutch",
     "Stats",
     "Wins close games",
-    "Medals",
-    null,
+    "Medal",
+    "Kempy (71%)",
     "N/A",
-    "N/A"
+    "N/A",
+    3.0,
+    "BC"
   ],
   [
     "C",
@@ -218,9 +236,11 @@
     "Stats",
     "Loses close games",
     "Spoon ",
-    null,
+    "Char (31%)",
     "N/A",
-    "N/A"
+    "N/A",
+    2.0,
+    "BC"
   ],
   [
     "R",
@@ -238,9 +258,11 @@
     "Stats",
     "Scores lots in losses compared to wins",
     "Medal",
-    null,
+    "Nik (+0.1)",
     "Char",
-    "N/A"
+    "N/A",
+    17.0,
+    "JB"
   ],
   [
     "C",
@@ -248,9 +270,11 @@
     "Stats",
     "Scores lots in wins compared to losses",
     "Medal",
-    null,
+    "Leo (+2.18)",
     "Leo",
-    "N/A"
+    "N/A",
+    16.0,
+    "JB"
   ],
   [],
   [],
@@ -434,7 +458,13 @@
     "Dave",
     "Jez"
   ],
-  [],
+  [
+    null,
+    null,
+    null,
+    null,
+    "19 medals, 6 trophies, 1 silver spoon, 1 pair of rubber gloves, 2 armbands, 1 doorstop, 5 wooden spoons"
+  ],
   [],
   [],
   [],

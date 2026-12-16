@@ -50,6 +50,25 @@
   },
   {
     "season": 2026,
+    "award": "Centurion",
+    "category": "Stats",
+    "explanation": "100 appearances",
+    "prize": "Medal",
+    "kind": "medal",
+    "winners": [
+      "Will Mac",
+      "Jez",
+      "Char",
+      "Dave",
+      "Gman",
+      "Kempy",
+      "Bill",
+      "Harry"
+    ],
+    "detail": ""
+  },
+  {
+    "season": 2026,
     "award": "Choke",
     "category": "Stats",
     "explanation": "Loses close games",
